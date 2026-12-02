@@ -3,7 +3,7 @@
 Planificación nutricional de un cliente de Guille (NutriLogos). **Repo público** (GitHub Pages). Este repo es la fuente de verdad del plan; se gestiona desde aquí, no desde el chat.
 
 ## Estado
-**Plan v2**, tras la revisión del 1/12/2026. Dos semanas alternas (A y B) con selector, lunes a jueves comunes, ≈ 450 kcal de déficit con hidratos asegurados, tofu fuera del menú (solo receta opcional) y más legumbre y pescado. Los partidos no llevan hora fija: comida grande unas 4 h antes y snack 1 h antes.
+**Plan v2**, tras la revisión del 1/12/2026. Dos semanas alternas (A y B) con selector, lunes a jueves comunes, ≈ 450 kcal de déficit con hidratos asegurados, tofu una vez por semana (martes, cena, marinado de tienda; el del viernes se quita) y más legumbre y pescado. Los partidos no llevan hora fija: comida grande unas 4 h antes y snack 1 h antes.
 
 ## Idioma
 - Todo en **español** (plan, notas, commits). El plan se redacta en segunda persona ("tu recuperación", "tus gustos").
@@ -62,7 +62,7 @@ Orden: h1 + subtítulo → Objetivo → Impresiones del profesional → **Tu sem
 - La tabla semanal se genera desde `short` de cada comida (`buildSummary()`); si cambia una comida, actualizar `short`, `desc`, `note` **y** la lista de compra de esa semana.
 - Las leyendas las genera `buildLegends()` según las comidas del plan.
 - Indicador de receta: si una comida tiene receta abajo, su objeto lleva `recetas: [i, ...]` (índices de `recetas[]`) y `render()` muestra la etiqueta "📖 Receta abajo: …" (`verReceta(i)`). Cada receta lleva un nombre `corto`; las opciones llevan "(opción)".
-- Recetas (6): 0 overnight de avena · 1 lentejas estofadas con pollo · 2 cuscús integral hidratado en tupper · 3 tofu marinado con sabor (opcional, sin enlace desde el menú) · 4 tortitas de avena y plátano (opción, desayuno de domingo en semana A) · 5 ensalada de cuscús con gazpacho y pavo (opción, cena del martes).
+- Recetas (6): 0 overnight de avena · 1 lentejas estofadas con pollo · 2 cuscús integral hidratado en tupper · 3 salteado de tofu marinado con verduras y cuscús (cena del martes) · 4 tortitas de avena y plátano (opción, desayuno de domingo) · 5 ensalada de cuscús con gazpacho y tofu marinado (opción, cena del martes).
 - Sin suplementación ni batch cooking (los hooks existen en el JS pero no se usan).
 
 ## Estilo
@@ -83,7 +83,7 @@ Orden: h1 + subtítulo → Objetivo → Impresiones del profesional → **Tu sem
 - **Cantidades y medidas:** gramos con su equivalente en medidas caseras. Pesos en crudo salvo que se indique. La fruta se da en piezas, sin pesar y cuantas más, mejor (fuente de fibra, vitaminas y minerales); en la tabla semanal aparece como "+ fruta" al final de `short`.
 - **Arroz integral:** en vasitos precocinados (1 vasito = 125 g; el XL de 200 g también vale). Cuscús integral: se hidrata en un tupper con agua recién hervida (misma cantidad) 20 minutos; aguanta ≈ 3 días en la nevera.
 - **Fibra e hidratos:** ahora más integrales y fibra; en la víspera y en las comidas de partido, hidratos de menor fibra (arroz blanco, pasta, patata).
-- **Tofu:** fuera del menú. Solo queda la receta opcional de tofu marinado con sabor.
+- **Tofu:** una vez por semana (cena del martes), ya marinado de tienda; se introduce poco a poco. El del viernes se eliminó (ahora lubina o sardinas).
 - **Legumbres y pescado:** lentejas, garbanzos y alubias varios días por semana; pescado blanco y azul (caballa, sardinas, lubina, merluza); pollo y pavo como carnes habituales.
 - **Desayunos:** se intercalan overnight de avena y tostadas integrales (hummus con aguacate o tomate, mantequilla de cacahuete, mermelada) para ver qué funciona mejor.
 - **Almuerzo:** transportable y casi igual cada día: fruta con frutos secos, a veces barrita de dátiles y frutos secos, y algún sándwich de pan integral con fiambre de pavo. **Viernes (fijo, en el bar): medio bocadillo de tortilla de patata con cebolla**; el arroz de la comida y de la cena se ajustan para compensarlo.

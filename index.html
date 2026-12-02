@@ -370,13 +370,14 @@ const daysA = [
       {
         "type": "Ce",
         "time": "21:30",
-        "name": "Pavo a la plancha con cuscús integral y verduras",
+        "name": "Salteado de tofu marinado con verduras y cuscús integral",
         "tags": [],
-        "desc": "Pavo a la plancha (1 filete, 150 g)\nCuscús integral (½ taza generosa en crudo, 100 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y pavo (ver receta)",
-        "short": "Pavo + cuscús + fruta",
-        "note": "hidrata el cuscús en un tupper con agua recién hervida (misma cantidad) durante 20 minutos y suéltalo con un tenedor. Pesos en crudo.",
+        "desc": "Tofu marinado de tienda (1 bloque pequeño, 200 g)\nCuscús integral (½ taza en crudo, 90 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y tofu marinado (ver receta)",
+        "short": "Tofu + cuscús + fruta",
+        "note": "tofu ya marinado de tienda para que sea más cómodo y sabroso; si no te convence, pruébalo con otro marinado (ver receta). Hidrata el cuscús en un tupper con agua recién hervida (misma cantidad) durante 20 minutos y suéltalo con un tenedor. Pesos en crudo.",
         "libre": false,
         "recetas": [
+          3,
           2,
           5
         ]
@@ -822,13 +823,14 @@ const daysB = [
       {
         "type": "Ce",
         "time": "21:30",
-        "name": "Pavo a la plancha con cuscús integral y verduras",
+        "name": "Salteado de tofu marinado con verduras y cuscús integral",
         "tags": [],
-        "desc": "Pavo a la plancha (1 filete, 150 g)\nCuscús integral (½ taza generosa en crudo, 100 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y pavo (ver receta)",
-        "short": "Pavo + cuscús + fruta",
-        "note": "hidrata el cuscús en un tupper con agua recién hervida (misma cantidad) durante 20 minutos y suéltalo con un tenedor. Pesos en crudo.",
+        "desc": "Tofu marinado de tienda (1 bloque pequeño, 200 g)\nCuscús integral (½ taza en crudo, 90 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y tofu marinado (ver receta)",
+        "short": "Tofu + cuscús + fruta",
+        "note": "tofu ya marinado de tienda para que sea más cómodo y sabroso; si no te convence, pruébalo con otro marinado (ver receta). Hidrata el cuscús en un tupper con agua recién hervida (misma cantidad) durante 20 minutos y suéltalo con un tenedor. Pesos en crudo.",
         "libre": false,
         "recetas": [
+          3,
           2,
           5
         ]
@@ -1162,7 +1164,7 @@ const shopA = [
       },
       {
         "name": "Pavo (filetes)",
-        "qty": "≈ 600 g"
+        "qty": "≈ 450 g"
       },
       {
         "name": "Merluza",
@@ -1191,6 +1193,10 @@ const shopA = [
       {
         "name": "Fiambre de pavo (para el sándwich)",
         "qty": "120 g"
+      },
+      {
+        "name": "Tofu marinado de tienda",
+        "qty": "200 g"
       },
       {
         "name": "Yogur de soja natural sin azúcar",
@@ -1232,7 +1238,7 @@ const shopA = [
       },
       {
         "name": "Cuscús integral",
-        "qty": "100 g en crudo (hidratar en tupper)"
+        "qty": "90 g en crudo (hidratar en tupper)"
       },
       {
         "name": "Patata",
@@ -1369,7 +1375,7 @@ const shopB = [
       },
       {
         "name": "Pavo (filetes)",
-        "qty": "≈ 500 g"
+        "qty": "≈ 350 g"
       },
       {
         "name": "Merluza",
@@ -1402,6 +1408,10 @@ const shopB = [
       {
         "name": "Fiambre de pavo (para el sándwich)",
         "qty": "60 g"
+      },
+      {
+        "name": "Tofu marinado de tienda",
+        "qty": "200 g"
       },
       {
         "name": "Yogur de soja natural sin azúcar",
@@ -1443,7 +1453,7 @@ const shopB = [
       },
       {
         "name": "Cuscús integral",
-        "qty": "100 g en crudo (hidratar en tupper)"
+        "qty": "90 g en crudo (hidratar en tupper)"
       },
       {
         "name": "Patata",
@@ -1640,25 +1650,25 @@ const recetas = [
   },
   {
     "emoji": "🥢",
-    "nombre": "Tofu marinado con sabor (opcional)",
-    "corto": "Tofu marinado con sabor (opcional)",
-    "tiempo": "⏱ 15 min + marinado (mejor desde la noche anterior)",
+    "nombre": "Salteado de tofu marinado con verduras y cuscús integral",
+    "corto": "Salteado de tofu marinado",
+    "tiempo": "⏱ 20 min",
     "raciones": "🍽 1 persona (200 g de tofu)",
-    "utensilios": "🔥 Sartén antiadherente u horno",
+    "utensilios": "🔥 Sartén antiadherente",
     "ingredientes": [
-      "Tofu firme (1 bloque pequeño, 200 g)",
-      "Marinado base: 2 cucharadas de salsa de soja baja en sal, zumo de ½ limón, 1 ajo picado, 1 cucharadita de jengibre rallado y 1 de pimentón ahumado",
-      "Variante 1: mostaza antigua, limón y hierbas (orégano o tomillo)",
-      "Variante 2: sésamo, jengibre y un toque de miel (1 cucharadita)",
-      "Variante 3: tomate concentrado, pimentón y comino"
+      "Tofu marinado de tienda (1 bloque pequeño, 200 g)",
+      "Cuscús integral hidratado en tupper (½ taza en crudo, 90 g)",
+      "Verduras al gusto (1 plato grande, 250 g): calabacín, pimiento, champiñón...",
+      "AOVE (1 cucharadita)",
+      "Si prefieres marinarlo tú: 2 cucharadas de salsa de soja baja en sal, zumo de ½ limón, 1 ajo picado y especias (pimentón, comino...)"
     ],
     "pasos": [
-      "Escurre el tofu y sécalo con papel, con algo de peso encima durante 10 minutos.",
-      "Córtalo en dados o láminas y mézclalo con el marinado.",
-      "Déjalo reposar al menos 30 minutos (mejor toda la noche en la nevera).",
-      "Dóralo en una sartén antiadherente 6-8 minutos, o en el horno a 200 °C unos 20 minutos."
+      "Escurre el tofu, sécalo con papel y córtalo en dados (si lo marinas tú, déjalo en el marinado al menos 30 minutos).",
+      "Saltea las verduras troceadas 5-6 minutos.",
+      "Dora el tofu en la sartén con el AOVE 6-8 minutos, removiendo poco, y mézclalo con las verduras.",
+      "Sirve sobre el cuscús, ya hidratado (ver receta del cuscús en tupper)."
     ],
-    "tip": "💡 Si congelas el tofu antes de marinarlo y lo descongelas, queda más esponjoso y absorbe mejor el sabor. También puedes usar tofu ya marinado de tienda."
+    "tip": "💡 Con tofu marinado de tienda te ahorras el paso del marinado. Cuanto mejor lo escurras (10 minutos con algo de peso encima), más firme queda. Se introduce poco a poco: una vez por semana."
   },
   {
     "emoji": "🥞",
@@ -1686,15 +1696,15 @@ const recetas = [
   },
   {
     "emoji": "🥗",
-    "nombre": "Ensalada de cuscús con gazpacho y pavo (opción para la cena del martes)",
+    "nombre": "Ensalada de cuscús con gazpacho y tofu marinado (opción para la cena del martes)",
     "corto": "Ensalada de cuscús con gazpacho (opción)",
     "tiempo": "⏱ 30 min",
-    "raciones": "🍽 1 persona · plato ≈ 626 kcal (P 55 g · HC 82 g · G 9 g)",
+    "raciones": "🍽 1 persona · plato + postre de fruta ≈ 760 kcal (P 42 g · HC 103 g · G 20 g)",
     "utensilios": "🔥 Sartén antiadherente y bol",
     "ingredientes": [
       "Cuscús integral (½ taza en crudo, 90 g)",
       "Gazpacho (1 vaso pequeño, 150 ml)",
-      "Pavo (1 filete, 180 g)",
+      "Tofu marinado de tienda (1 bloque pequeño, 200 g)",
       "Pepino (½ pequeño, 80 g)",
       "Tomate (1 pequeño, 100 g)",
       "Maíz dulce cocido (3 cucharadas soperas, 60 g)",
@@ -1703,12 +1713,12 @@ const recetas = [
     ],
     "pasos": [
       "Vierte el gazpacho frío sobre el cuscús seco, tapa y deja hidratar 20 minutos. Remueve con un tenedor para soltar el grano.",
-      "Dora el pavo a la plancha en una sartén antiadherente, 4-5 minutos por lado, y córtalo en tiras.",
+      "Dora el tofu en una sartén antiadherente 5-6 minutos, volteando hasta que quede dorado por fuera.",
       "Pica el pepino, el tomate y la albahaca, y añade el maíz escurrido.",
       "Mezcla las verduras con el cuscús hidratado.",
-      "Incorpora el pavo por encima, aliña con zumo de limón y termina con hojas de albahaca."
+      "Incorpora el tofu por encima, aliña con zumo de limón y termina con hojas de albahaca."
     ],
-    "tip": "💡 El gazpacho ya aporta líquido, verdura y algo de aceite, por eso no añadimos AOVE. El tomate y el limón (vitamina C) ayudan a absorber el hierro."
+    "tip": "💡 El gazpacho ya aporta líquido, verdura y algo de aceite, por eso no añadimos AOVE (1 cucharadita más suma ≈ 45 kcal). El tomate y el limón (vitamina C) mejoran la absorción del hierro del tofu."
   }
 ];
 
