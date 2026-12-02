@@ -3,7 +3,7 @@
 Planificación nutricional de un cliente de Guille (NutriLogos). **Repo público** (GitHub Pages). Este repo es la fuente de verdad del plan; se gestiona desde aquí, no desde el chat.
 
 ## Estado
-**Plan v2**, tras la revisión del 1/12/2026. Dos semanas alternas (A y B) con selector, lunes a jueves comunes, ≈ 450 kcal de déficit con hidratos asegurados, tofu fuera del menú (solo receta opcional) y más legumbre y pescado. Pendiente de confirmar con el cliente la hora real de los partidos (se asume 16:30–17:30).
+**Plan v2**, tras la revisión del 1/12/2026. Dos semanas alternas (A y B) con selector, lunes a jueves comunes, ≈ 450 kcal de déficit con hidratos asegurados, tofu fuera del menú (solo receta opcional) y más legumbre y pescado. Los partidos no llevan hora fija: comida grande unas 4 h antes y snack 1 h antes.
 
 ## Idioma
 - Todo en **español** (plan, notas, commits). El plan se redacta en segunda persona ("tu recuperación", "tus gustos").
@@ -19,10 +19,41 @@ CLAUDE.md                                     este archivo
 
 ## Privacidad (repo público)
 - Todo lo que está aquí es público, **incluido este `CLAUDE.md`**.
-- **No se guardan datos personales ni de salud del cliente en el repo**: ni descripción, perfil, valoraciones (antropometría, bioimpedancia), cuestionarios, lesiones, analíticas ni notas internas. Todo eso vive en la app de Guille. Este archivo solo recoge la estructura y los criterios del plan.
-- En `index.html` solo van el objetivo general y las impresiones cualitativas, sin cifras de composición corporal ni datos clínicos.
-- No subir PDFs de pruebas. Antes de subir cualquier archivo nuevo, pensar si se publicará por Pages.
-- Quitar datos de los archivos actuales no los borra del historial de git ni de las PR anteriores; si hiciera falta borrarlos del todo, hay que decidirlo con Guille (reescribir historial, recrear el repo o hacerlo privado).
+- Decisión de Guille (2/12/2026): **se mantiene el perfil máster en este `CLAUDE.md`** y el tema de privacidad se deja aparcado por ahora. Siguen fuera del repo las analíticas, los hallazgos fuera del ámbito nutricional y las notas internas sensibles. No subir PDFs de pruebas.
+- Antes de subir cualquier archivo nuevo, pensar si se publicará por Pages.
+- En `index.html` van el objetivo y las impresiones cualitativas, sin cifras de composición corporal.
+
+## Contexto del cliente (dado por Guille)
+- Juega a fútbol en 3RFEF, CD Soneja. Ha empezado la temporada lesionado (pubalgia) y hace trabajo aparte de recuperación.
+- Su "entrenamiento" actual es readaptación de la pubalgia (ejercicios de fuerza + fisioterapia, de ≈ 1 hora cada sesión; la duración exacta no se conoce) los **lunes, miércoles, jueves y viernes**, más algo de actividad física el sábado. Es lo que él llama "fútbol 5 veces por semana" en el cuestionario.
+- Objetivo: recomposición corporal y hábitos sostenibles. Meta concreta de este primer mes: **bajar de 94,8 kg a unos 92,5 kg**, reduciendo grasa y conservando músculo.
+- Según él, el peso y la composición corporal "se le están yendo de las manos".
+
+## Perfil máster (cuestionarios del 27/10/2026 y valoración del 28/10/2026)
+Documento de referencia del cliente. La guía v6.1 (Anexo B) indica qué recoger.
+- **Descripción:** hombre · 25 años · 1,93 m · 94,8 kg. Futbolista (CD Soneja, 3RFEF), lesionado por pubalgia. Ocupación: conserje (cubriendo una baja), con semanas alternas de 7:30–14:00 y de 8:00–15:15.
+- **Salud (autodeclarada):** sin enfermedad diagnosticada, medicación, alergias ni intolerancias, y sin problemas digestivos. Lesión actual: pubalgia (fase y tratamiento *por definir*).
+- **Hábitos de alimentación:**
+  - Omnívoro, nunca ha seguido una dieta. 5 comidas al día y a veces come entre horas. Antojos o hambre emocional a veces. Hidratación 6/10.
+  - Horarios habituales: desayuno 7:00–7:15 · almuerzo 11:00 · comida 15:00–15:30 · merienda 17:30 · cena 21:30.
+  - Qué se prepara cuándo: desayuno y merienda los prepara él (preparación previa o en el momento); el almuerzo tiene que ser transportable (trabaja por la mañana); comida y cena son en casa.
+  - En días de trabajo suele comprar el almuerzo en el Mercadona o el Consum. Los **viernes** almuerza en el bar, de forma fija: bocadillo de tortilla de patata con cebolla (normalmente entero; puede tomar medio).
+- **Cocina y logística:** a él le gusta poco cocinar. Más de 45 min disponibles. Horno y microondas (sin air fryer ni Thermomix).
+- **Actividad física:** readaptación de la pubalgia (fuerza + fisio, ≈ 1 h por sesión) L, X, J, V + actividad ligera el sábado. Nivel de actividad 5/5 según el cuestionario (antes de la lesión).
+- **Objetivos (cuestionario):** perder grasa y mejorar el rendimiento deportivo. Sin fecha ni evento. Mayor reto según él: perder grasa.
+- **Aversiones / preferencias:** ninguna por el momento; se irán contemplando según avance el plan.
+- **Tabaco · alcohol · sueño:** no fuma; alcohol ocasional y poco; duerme entre 7 y 8 horas.
+
+### Valoración inicial (28/10/2026)
+- *Revisión del 1/12/2026:* buen primer mes (≈ 2 kg menos en ayunas, bajada de pliegues del tronco). Objetivo ahora ≈ 90 kg sin perder músculo. Los datos de la revisión están en la app de Guille.
+- **Antropometría:** peso 94,8 kg · talla 193,0 cm · envergadura 195,0 cm (relativa 1,01) · talla sentado 100,5 cm (índice córmico 0,52, metriocórmico) · IMC 25,4 (sobrepeso I).
+  - Pliegues (mm): tríceps 12,0 · subescapular 11,5 · bíceps 4,5 · cresta ilíaca 19,0 · supraespinal 8,0 · abdominal 20,5 · muslo 20,0 · pierna 7,5. **Σ6 = 79,5 · Σ8 = 103,0**.
+  - Perímetros (cm): brazo relajado 32,3 / contraído 34,5 · cintura 90,6 · cadera 104,5 · muslo 60,6 · pierna 40,1. Diámetros (cm): húmero 7,3 · biestiloideo 6,2 · fémur 10,9. **Ratio cintura/cadera 0,87** (riesgo cardiovascular bajo).
+  - Composición: masa grasa (Durnin-Womersley) **18,1 % · 17,17 kg** · tejido adiposo (Ross-Kerr) 27,4 % · 25,98 kg · masa muscular (Lee) 39,9 % · 37,81 kg · masa ósea (Rocha) 16,5 % · 15,62 kg · masa residual 16,2 % · 15,34 kg · índice músculo/óseo 2,42. Áreas musculares transversales: brazo 64,8 · muslo 234,8 · pierna 113,4 cm².
+- **Bioimpedancia (Arboleaf, 28/10/2026 15:25; dato complementario, se usa con cautela):** peso 94,75 kg · agua 59 L (rango 47,4–61,6) · masa ósea 4,09 kg · masa grasa 12,98 kg · **PBF 13,7 %** · masa libre de grasa 81,8 kg · músculo esquelético 52,9 kg (rango 35,13–42,93) · grasa visceral 8 · índice de grasa subcutánea 11,4 % · BMR 2136 kcal · edad metabólica 25 años · puntuación de condición física 81,2/100. Equilibrio muscular: ligeramente desequilibrado (superior, inferior y superior-inferior). Fuerza superior e inferior normal.
+- **Nota de método:** la antropometría (18,1 %) es la referencia; la bioimpedancia (13,7 %) es complementaria. Son métodos distintos y no comparables entre sí: en cada revisión se compara siempre con el mismo. El cálculo energético usa la masa libre de grasa de la antropometría (77,6 kg).
+- **Somatotipo:** *por definir*.
+- **Próxima revisión:** *por definir*.
 
 ## Estructura de `index.html`
 Orden: h1 + subtítulo → Objetivo → Impresiones del profesional → **Tu semana (selector A/B)** → Menú semanal de un vistazo (`#printArea`) → Menú desarrollado por días → Lista de compra semanal → Recetas.
@@ -42,7 +73,7 @@ Orden: h1 + subtítulo → Objetivo → Impresiones del profesional → **Tu sem
 - **Lunes a jueves: iguales en las dos semanas.** Entreno L, X, J a las 19h; martes descanso.
 - **Semana A:** viernes descanso, sábado entreno a las 9:30h, **partido el domingo por la tarde**.
 - **Semana B:** viernes entreno a las 19h, **partido el sábado por la tarde**, domingo de recuperación.
-- Partidos hacia las 16:30–17:30 (por confirmar). Con pocos minutos de juego, las comidas de partido no deben cargar de más: comida ligera y baja en fibra 3–4 h antes, merienda pre-partido y **cena libre opcional** después (hidrato + proteína + verdura).
+- Partidos por la tarde, sin hora fija (jugará 15–30 min como mucho antes de acabar el año): **comida grande ≈ 4 h antes** (hidrato de poca fibra), **snack pre-partido 1 h antes** y **cena libre opcional** después (hidrato + proteína + verdura). No cargar de más.
 - No reflejar en el plan la adherencia de los fines de semana.
 
 ## Criterios nutricionales (decididos con Guille)
@@ -57,7 +88,7 @@ Orden: h1 + subtítulo → Objetivo → Impresiones del profesional → **Tu sem
 - **Desayunos:** se intercalan overnight de avena y tostadas integrales (hummus con aguacate o tomate, mantequilla de cacahuete, mermelada) para ver qué funciona mejor.
 - **Almuerzo:** transportable y casi igual cada día: fruta con frutos secos, a veces barrita de dátiles y frutos secos, y algún sándwich de pan integral con fiambre de pavo. **Viernes (fijo, en el bar): medio bocadillo de tortilla de patata con cebolla**; el arroz de la comida y de la cena se ajustan para compensarlo.
 - **Pesaje:** las comparaciones de peso se hacen siempre en ayunas.
-- **Pendiente:** aversiones que vayan surgiendo, hora real de los partidos y ajuste de cantidades según evolución.
+- **Pendiente:** aversiones que vayan surgiendo, ajuste de cantidades según evolución.
 
 ## Reglas de trabajo
 - No renombrar archivos del cliente de forma unilateral; si falla un enlace, pedir primero la URL en vivo de GitHub Pages.
