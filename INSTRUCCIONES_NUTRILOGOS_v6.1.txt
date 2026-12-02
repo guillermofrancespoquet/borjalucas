@@ -234,6 +234,100 @@ Cada ítem: <div style="display:flex;align-items:center;gap:10px;padding:6px 10p
 background:[fondo];border:1px solid [borde];border-radius:8px;"> icono (18px) + título
 (13px, 500) + detalle (12px, var(--g400)).
 
+### 7.4 Selector de dos semanas (semana A / semana B)
+Solo si el cliente alterna semanas con calendario distinto (p. ej. partido el domingo o el
+sábado). Es un parche sobre la plantilla: el resto del plan no cambia. Referencia real:
+el plan de `carlospanades` (desde 30/11/2026).
+
+**Datos.** Dos juegos de arrays: `daysA` / `shopA` y `daysB` / `shopB`. Si lunes a jueves
+(o los días que coincidan) son iguales, `daysB` reutiliza los mismos objetos de `daysA`.
+Se unen en `weeks` y el resto del JS sigue usando `days` y `shopCategories` (pasan a `let`).
+
+**HTML.** Antes de #printArea (no se imprime) y con id en el título y en la nota de la tabla:
+```html
+<div style="margin-top:2.5rem;">
+  <div class="section-label">Tu semana</div>
+  <div class="pn-weeks" id="weekTabs" role="group" aria-label="Elige la semana"></div>
+  <p class="pn-week-hint">Elige según [CRITERIO]. El menú, la tabla semanal y la lista de
+  compra cambian con tu elección, y recordamos la última que elegiste.</p>
+</div>
+```
+En #printArea: `<div class="section-label" id="printTitle" ...>` (mismo texto que antes) y la
+nota bajo la tabla como `<div id="weekNote" style="font-size:11px;color:#999;margin-top:8px;"></div>`.
+
+**CSS** (fuera de @media print; no tocar el bloque de impresión):
+```css
+.pn-weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: .85rem; }
+.pn-week-btn { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 12px 14px; text-align: left; font-family: var(--f); color: var(--g700); background: var(--sf); border: .5px solid var(--bdm); border-radius: 16px; box-shadow: 0 2px 10px rgba(4,52,44,.05); cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s; -webkit-tap-highlight-color: transparent; }
+.pn-week-btn:hover { background: var(--t50); }
+.pn-week-tag { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--t50); color: var(--t800); }
+.pn-week-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.pn-week-txt strong { font-size: 14px; font-weight: 600; color: var(--g900); }
+.pn-week-txt small { font-size: 12px; color: var(--g500); }
+.pn-week-btn.active { background: var(--t900); border-color: var(--t900); box-shadow: 0 4px 14px rgba(4,52,44,.22); }
+.pn-week-btn.active:hover { background: var(--t800); }
+.pn-week-btn.active::after { content: "✓ Elegida"; content: "✓ Elegida" / ""; position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.pn-week-btn.active .pn-week-tag { background: #fff; color: var(--t900); }
+.pn-week-btn.active .pn-week-txt strong { color: #fff; }
+.pn-week-btn.active .pn-week-txt small { color: rgba(255,255,255,.8); }
+.pn-week-hint { font-size: 12px; color: var(--g500); margin: 0; line-height: 1.5; }
+@media (max-width: 380px) { .pn-week-btn { padding: 12px; } .pn-week-txt strong { font-size: 13px; } .pn-week-txt small { font-size: 11.5px; } }
+@media (max-width: 359px) { .pn-weeks { grid-template-columns: 1fr; } }
+@media (min-width: 720px) { .pn-weeks { gap: 14px; } .pn-week-btn { padding: 12px 20px; gap: 4px; border-radius: 18px; } .pn-week-tag { width: 34px; height: 34px; font-size: 15px; } .pn-week-txt strong { font-size: 16px; } .pn-week-txt small { font-size: 13px; } .pn-week-hint { font-size: 13px; } .pn-week-btn.active::after { top: 14px; right: 16px; font-size: 12px; } }
+@media (max-width: 520px) { .pn-shop-item-qty { white-space: normal; max-width: 55%; } }
+```
+La última regla evita un desborde horizontal en móvil cuando una cantidad de la lista de
+compra es larga (pasó con la lista de la semana B).
+
+**JS.**
+```js
+const weeks = {
+  a: { tab: "Semana A · [A]", letter: "A", name: "[A]", sub: "[CONTEXTO A]", title: "Semana A ([A])", days: daysA, shop: shopA, note: "* [RESUMEN SEMANA A]" },
+  b: { tab: "Semana B · [B]", letter: "B", name: "[B]", sub: "[CONTEXTO B]", title: "Semana B ([B])", days: daysB, shop: shopB, note: "* [RESUMEN SEMANA B]" }
+};
+let weekKey = "a";
+try { const saved = localStorage.getItem("[CLIENTE]_semana"); if (saved && weeks[saved]) weekKey = saved; } catch (e) {}
+let days = weeks[weekKey].days;
+let shopCategories = weeks[weekKey].shop;
+
+function buildWeekTabs() {
+  const container = document.getElementById("weekTabs");
+  container.innerHTML = "";
+  Object.keys(weeks).forEach(key => {
+    const w = weeks[key];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pn-week-btn" + (key === weekKey ? " active" : "");
+    btn.setAttribute("aria-pressed", key === weekKey ? "true" : "false");
+    btn.setAttribute("aria-label", w.tab);
+    btn.innerHTML = `<span class="pn-week-tag" aria-hidden="true">${w.letter}</span><span class="pn-week-txt"><strong>${w.name}</strong><small>${w.sub}</small></span>`;
+    btn.onclick = () => setWeek(key);
+    container.appendChild(btn);
+  });
+  document.getElementById("weekNote").textContent = weeks[weekKey].note;
+  document.getElementById("printTitle").textContent = "Menú semanal de un vistazo — " + weeks[weekKey].title;
+}
+function setWeek(key) {
+  if (!weeks[key]) return;
+  weekKey = key;
+  try { localStorage.setItem("[CLIENTE]_semana", key); } catch (e) {}
+  days = weeks[key].days; shopCategories = weeks[key].shop;
+  buildWeekTabs(); buildTabs(); render(); buildSummary(); buildLegends(); buildShopTabs(); renderShop();
+}
+```
+Cambios en las funciones existentes: `buildTabs()` y `buildShopTabs()` empiezan con
+`container.innerHTML = "";` y marcan activo `i === current` / `i === shopCurrent` (no `i === 0`).
+Al arrancar, llamar a `buildWeekTabs()` antes de `buildTabs()`. `setWeek()` también llama a
+`buildLegends()` por si las comidas presentes cambian de una semana a otra.
+
+**Reglas.**
+- Sin pesadas ni cantidades distintas entre semanas salvo lo que cambie el calendario.
+- La elección se guarda en `localStorage` con try/catch; si falla, el plan sigue funcionando.
+- Si la semana B tiene días con comidas diferentes, revisar `libre`, `short` (estrella ★ en el
+  día de la cena libre) y que cada semana tenga su lista de compra completa.
+- Probar a 320, 360 y 430 px y a 820 px y más: sin desborde horizontal en ninguna semana.
+- Anotar en el CLAUDE.md del cliente que el selector es una desviación de la plantilla.
+
 ═══════════════════════════════════════════════════════════════════════════════════
 
 ## 8. CHECKLIST ANTES DE ENTREGAR
@@ -256,7 +350,7 @@ background:[fondo];border:1px solid [borde];border-radius:8px;"> icono (18px) + 
 ✓ Objetivo en verde; "base plant-based" (sin "100%") si la dieta es vegetal
 ✓ Puntos de las impresiones con colores semáforo; sin azul, lila ni rosa fuera de la
   tabla semanal
-✓ Opcionales (suplementación, batch, sección personalizada) solo si se han pedido
+✓ Opcionales (suplementación, batch, sección personalizada, selector de dos semanas) solo si se han pedido
 ✓ JS validado (`node --check`) y sin errores de consola
 ✓ Revisado en móvil (~430 px) y escritorio; @media print intacto
 
@@ -878,3 +972,6 @@ Guía máster: unifica las guías de estructura (v5.0), de estilo app (v1.0) y l
 único documento autocontenido. Historial: v6.1 añade la plantilla completa, la leyenda
 fija en la tabla semanal, el estilo editorial, el Anexo A (migración) y el Anexo B
 (CLIENTE.md); el CSS pasa a ser más corto y sin código duplicado.
+Actualización 02/12/2026 (sin cambio de versión): bloque opcional 7.4, selector de dos semanas
+(semana A / semana B), tomado del plan de carlospanades.
+Actualización 02/12/2026 (sin cambio de versión): 7.4, `setWeek()` llama también a `buildLegends()`.
