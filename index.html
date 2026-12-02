@@ -154,33 +154,58 @@
     #printArea { page-break-inside: avoid; }
     table { page-break-inside: avoid; }
   }
+
+  /* ── SELECTOR DE SEMANA ── */
+  .pn-weeks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: .85rem; }
+  .pn-week-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; min-height: 96px; padding: 14px;  text-align: left; font-family: var(--f); color: var(--g700); background: var(--sf); border: .5px solid var(--bdm); border-radius: 16px; box-shadow: 0 2px 10px rgba(4,52,44,.05); cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s; -webkit-tap-highlight-color: transparent; }
+  .pn-week-btn:hover { background: var(--t50); }
+  .pn-week-tag { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 700; background: var(--t50); color: var(--t800); }
+  .pn-week-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .pn-week-txt strong { font-size: 14px; font-weight: 600; color: var(--g900); }
+  .pn-week-txt small { font-size: 12px; color: var(--g500); }
+  .pn-week-btn.active { background: var(--t900); border-color: var(--t900); box-shadow: 0 4px 14px rgba(4,52,44,.22); }
+  .pn-week-btn.active:hover { background: var(--t800); }
+  .pn-week-btn.active .pn-week-tag { background: #fff; color: var(--t900); }
+  .pn-week-btn.active .pn-week-txt strong { color: #fff; }
+  .pn-week-btn.active .pn-week-txt small { color: rgba(255,255,255,.8); }
+  .pn-week-hint { font-size: 12px; color: var(--g500); margin: 0; line-height: 1.5; }
+  @media (max-width: 359px) { .pn-weeks { grid-template-columns: 1fr; } }
+  @media (min-width: 720px) { .pn-week-btn { flex-direction: row; align-items: center; min-height: 72px; padding: 14px 20px; gap: 14px; } .pn-week-tag { width: 38px; height: 38px; font-size: 16px; } .pn-week-txt strong { font-size: 15px; } .pn-week-txt small { font-size: 13px; } .pn-week-hint { font-size: 13px; } }
+  @media (max-width:480px){ .pn-shop-item{align-items:flex-start} .pn-shop-item-qty{white-space:normal;max-width:55%;text-align:right} }
 </style>
 </head>
 <body>
 
 <h1>Planificación Nutricional — Borja Lucas</h1>
-<p class="subtitle">Recomposición corporal · Hábitos sostenibles · Recuperación de pubalgia · CD Soneja (3RFEF)</p>
+<p class="subtitle">Recomposición corporal · Hábitos sostenibles · CD Soneja (3RFEF)</p>
 
 <!-- BLOQUE OBJETIVO -->
 <div style="background:var(--t50);border:.5px solid var(--t100);border-radius:16px;padding:1rem 1.25rem;margin-bottom:1.5rem;">
   <div style="font-size:11px;font-weight:600;color:var(--t800);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem;">Objetivo</div>
-  <p style="font-size:14px;font-weight:600;color:var(--t900);line-height:1.65;">Recomponer tu composición corporal: perder grasa y bajar de 94,8 kg a unos 92,5 kg en este primer mes, conservando tu masa muscular y sin perder rendimiento, con una alimentación cuanto más vegetal e integral, mejor. Y construir hábitos sostenibles que te acompañen durante la recuperación de la pubalgia y en tu día a día.</p>
+  <p style="font-size:14px;font-weight:600;color:var(--t900);line-height:1.65;">Seguir reduciendo grasa hasta unos 90 kg, conservando tu masa muscular y rindiendo bien, como puesta a punto para competir, con una alimentación cuanto más vegetal e integral, mejor, y manteniendo los hábitos sostenibles que ya has construido.</p>
 </div>
 
 <div style="margin-top:2.5rem;">
   <div class="section-label">Impresiones del profesional</div>
   <div class="pn-impresiones">
-    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-blue"></div><div><strong>Objetivo de partida.</strong> Bajar tu grasa y tu peso, de 94,8 a unos 92,5 kg en este primer mes, con un déficit moderado (≈ 470 kcal al día respecto a tu gasto estimado). Es un ritmo de ≈ 0,45 % del peso por semana, dentro de lo prudente, y lo ajustaremos según cómo respondas.</div></div>
-    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-green"></div><div><strong>Muy buena base muscular.</strong> Tu masa muscular está por encima del rango de referencia (según la bioimpedancia, 52,9 kg de músculo esquelético), con 81,2/100 de condición física, grasa visceral en nivel 8 y ratio cintura/cadera de 0,87 (riesgo cardiovascular bajo). Por eso el foco es perder grasa sin perder músculo.</div></div>
-    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Dónde está la grasa.</strong> Tus pliegues más altos son la cresta ilíaca (19 mm), el abdominal (20,5 mm) y el muslo (20 mm): Σ6 de 79,5 mm y 18,1 % de grasa (Durnin-Womersley, 17,2 kg). La bioimpedancia, que usamos solo como dato complementario, marca 13,7 %: son métodos distintos y no comparables entre sí, así que en cada revisión compararemos siempre con el mismo.</div></div>
-    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Proteína y energía durante la readaptación.</strong> El plan aporta ≈ 2.680 kcal y ≈ 150 g de proteína al día (≈ 1,6 g/kg) para proteger el músculo en déficit, con carbohidrato repartido en el día y antes de entrenar. Si por la lesión gastas menos de lo estimado, ajustaremos las calorías.</div></div>
-    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-green"></div><div><strong>Fruta y verdura: cuantas más, mejor.</strong> Son fuente de fibra, vitaminas y minerales, y cuanta más fruta entera incluyas en tu planificación, mejor para tu salud. La fruta va en piezas, sin pesarla y sin límite, y aparece como "+ fruta" en el menú semanal para que no se te olvide. Lo mismo con las verduras de la ensalada.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-green"></div><div><strong>Buen primer mes.</strong> Has bajado algo más de 2 kg y, sobre todo, grasa del tronco: la cintura y la zona abdominal han mejorado claramente. Seguimos en esa línea.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-blue"></div><div><strong>Objetivo de esta etapa.</strong> Llegar a ≈ 90 kg con un déficit moderado, sin perder músculo y cuidando los hidratos para que rindas bien en los entrenos y en los partidos.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Músculo: a vigilar.</strong> Mantenemos la proteína (≈ 1,6 g/kg) y el trabajo de fuerza para conservar masa muscular mientras bajas de peso.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-amber"></div><div><strong>Fibra e hidratos.</strong> Ahora aprovechamos al máximo los alimentos integrales y la fibra. Cuando juegues, las comidas de víspera y de partido llevarán hidratos con menos fibra para que te sienten bien.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-blue"></div><div><strong>Semana A y semana B.</strong> Elige la semana según el día del partido: de lunes a jueves es igual y cambian viernes, sábado y domingo. Tras el partido hay una cena libre opcional.</div></div>
+    <div class="pn-imp-item"><div class="pn-imp-dot pn-imp-dot-green"></div><div><strong>Fruta y verdura: cuantas más, mejor.</strong> Son fuente de fibra, vitaminas y minerales, y cuanta más fruta entera incluyas en tu planificación, mejor para tu salud. La fruta va en piezas, sin pesarla y sin límite, y aparece como "+ fruta" en el menú semanal para que no se te olvide.</div></div>
   </div>
+</div>
+
+<div style="margin-top:2.5rem;">
+  <div class="section-label">Tu semana</div>
+  <div class="pn-weeks" id="weekTabs" role="group" aria-label="Elige la semana según el día del partido"></div>
+  <p class="pn-week-hint">Elige según juegues el sábado o el domingo. El menú, la tabla semanal y la lista de compra cambian con tu elección, y recordamos la última que elegiste.</p>
 </div>
 
 <div id="printArea" style="margin-top:2.5rem;margin-bottom:2rem">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;padding-bottom:0.4rem;border-bottom:1px solid #e8e8e8;">
-    <div class="section-label" style="margin:0;padding:0;border:none;">Menú semanal de un vistazo</div>
+    <div class="section-label" id="printTitle" style="margin:0;padding:0;border:none;">Menú semanal de un vistazo</div>
     <button class="pn-print-btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
   </div>
   <div style="overflow-x:auto;border-radius:12px;border:1px solid #e5e5e5;">
@@ -201,6 +226,7 @@
     </table>
   </div>
   <div class="pn-legend" id="tableLegend" style="margin-top:1rem;padding-top:0.75rem;"></div>
+  <div id="weekNote" style="font-size:11px;color:#999;margin-top:8px;"></div>
 </div>
 
 <div style="margin-top:2.5rem;">
@@ -222,235 +248,1478 @@
 </div>
 
 <script>
-const days = [
+const daysA = [
   {
-    short: "Lun",
-    full: "Lunes",
-    sport: "🩹 Readaptación: fuerza + fisio",
-    sportClass: "fuerza",
-    sportBanner: "Sesión de readaptación de la pubalgia (fuerza + fisioterapia, ≈ 1 hora). La merienda es la carga de carbohidrato previa al entreno.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Overnight de avena con plátano y mantequilla de cacahuete", tags:[], recetas:[0], desc:"Copos de avena (1 vaso, 80 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)\nMantequilla de cacahuete 100 % (1 cucharada sopera, 15 g)", short:"Overnight de avena + cacahuete + fruta", note:"déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.", libre:false },
-      { type:"A", time:"11:00", name:"Fruta y frutos secos", tags:[], desc:"Fruta de temporada (1 pieza)\nNueces (1 puñado, ≈ 7 nueces, 30 g)", short:"Nueces + fruta", note:"transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Lentejas estofadas con verduras y pollo", tags:[], recetas:[2], desc:"Lentejas (½ taza en crudo, 100 g)\nPatata (1 mediana)\nVerduras del guiso (1 plato, 200 g)\nPechuga de pollo (1 pequeña, 150 g)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)", short:"Lentejas + pollo + fruta", note:"legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y tortitas (pre-entreno)", tags:[], desc:"Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)", short:"Tortitas + fruta", note:"fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.", libre:false },
-      { type:"Ce", time:"21:30", name:"Pechuga a la plancha con patata y ensalada", tags:[], desc:"Pechuga de pollo a la plancha (1 mediana, 180 g)\nPatata cocida (2 medianas)\nEnsalada con tomate y pepino (1 plato)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)", short:"Pollo + patata + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false }
+    "short": "Lun",
+    "full": "Lunes",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h. La merienda de las 17:30 es la carga de hidratos previa y la cena, la de recuperación.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Overnight de avena con plátano y mantequilla de cacahuete",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "Copos de avena (1 vaso, 80 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)\nMantequilla de cacahuete 100 % (1 cucharada sopera, 15 g)",
+        "short": "Overnight de avena + cacahuete + fruta",
+        "note": "déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Fruta y frutos secos",
+        "tags": [],
+        "desc": "Fruta de temporada (1 pieza)\nNueces (1 puñado, ≈ 7 nueces, 30 g)",
+        "short": "Nueces + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Lentejas estofadas con verduras y pollo",
+        "tags": [],
+        "recetas": [
+          1
+        ],
+        "desc": "Lentejas (½ taza en crudo, 100 g)\nPatata (1 mediana)\nVerduras del guiso (1 plato, 200 g)\nPechuga de pollo (130 g)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Lentejas + pollo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Pechuga a la plancha con patata y ensalada",
+        "tags": [],
+        "desc": "Pechuga de pollo a la plancha (1 mediana, 160 g)\nPatata cocida (2 medianas)\nEnsalada con tomate y pepino (1 plato)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)",
+        "short": "Pollo + patata + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
     ]
   },
   {
-    short: "Mar",
-    full: "Martes",
-    sport: "😴 Descanso",
-    sportClass: "rest",
-    sportBanner: "Día sin sesión de readaptación. Mantén las 5 comidas; la merienda es más ligera.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Tostadas integrales con hummus y aguacate", tags:[], desc:"Pan integral (3 rebanadas, ≈ 90 g)\nHummus (2 cucharadas soperas, 50 g)\nAguacate (⅓ de pieza, ≈ 50 g)\nAOVE (1 cucharadita)\nFruta de temporada (1-2 piezas)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)", short:"Tostadas hummus + aguacate + fruta", note:"se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.", libre:false },
-      { type:"A", time:"11:00", name:"Barrita y fruta", tags:[], desc:"Barrita de dátiles y frutos secos (tipo Nakd o Better, 1 ud)\nFruta de temporada (1 pieza)", short:"Barrita + fruta", note:"transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Arroz integral con pechuga de pollo y verduras", tags:[], desc:"Arroz integral (½ taza en crudo, 100 g)\nPechuga de pollo a la plancha (1 grande, 240 g)\nVerduras salteadas (1 plato, 200 g)\nAOVE (1 cucharadita)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)", short:"Arroz integral + pollo + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y zumo de naranja", tags:[], desc:"Plátano mediano (1 ud)\nZumo de naranja natural (1 vaso, 250 ml)\nFrutos secos naturales (1 puñado pequeño, 15 g)", short:"Zumo de naranja + frutos secos + fruta", note:"carga de carbohidrato fácil de llevar. Los días que no te apetezcan tortitas, el zumo de naranja natural es una buena alternativa.", libre:false },
-      { type:"Ce", time:"21:30", name:"Salteado de tofu marinado con verduras y cuscús integral", tags:[], recetas:[1, 4], desc:"Tofu firme marinado (1 bloque pequeño, 200 g)\nMarinado: salsa de soja baja en sal, limón, ajo y especias\nCuscús integral (½ taza en crudo, 90 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y tofu marinado (ver receta)", short:"Tofu marinado + cuscús + fruta", note:"marina el tofu (soja baja en sal, limón, ajo y especias) al menos 30 minutos antes, mejor desde la noche anterior: gana sabor y textura. Escúrrelo y sécalo antes de dorarlo. Pesos en crudo. Opcional: ensalada de cuscús con gazpacho y tofu marinado (receta al final), ajustada a tu plan.", libre:false }
+    "short": "Mar",
+    "full": "Martes",
+    "sport": "😴 Descanso",
+    "sportClass": "rest",
+    "sportBanner": "Día sin entreno. Mantén las 5 comidas; la merienda es más ligera.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Tostadas integrales con hummus y aguacate",
+        "tags": [],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nHummus (2 cucharadas soperas, 50 g)\nAguacate (⅓ de pieza, ≈ 50 g)\nAOVE (1 cucharadita)\nFruta de temporada (1-2 piezas)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)",
+        "short": "Tostadas hummus + aguacate + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Barrita y fruta",
+        "tags": [],
+        "desc": "Barrita de dátiles y frutos secos (tipo Nakd o Better, 1 ud)\nFruta de temporada (1 pieza)",
+        "short": "Barrita + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Arroz integral con pechuga de pollo y verduras",
+        "tags": [],
+        "desc": "Arroz integral precocinado (2 vasitos de 125 g)\nPechuga de pollo a la plancha (1 grande, 200 g)\nVerduras salteadas (1 plato, 200 g)\nAOVE (1 cucharadita)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Arroz integral + pollo + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y zumo de naranja",
+        "tags": [],
+        "desc": "Plátano mediano (1 ud)\nZumo de naranja natural (1 vaso, 250 ml)\nFrutos secos naturales (1 puñado pequeño, 15 g)",
+        "short": "Zumo de naranja + frutos secos + fruta",
+        "note": "carga de carbohidrato fácil de llevar. Los días que no te apetezcan tortitas, el zumo de naranja natural es una buena alternativa.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Pavo a la plancha con cuscús integral y verduras",
+        "tags": [],
+        "desc": "Pavo a la plancha (1 filete, 150 g)\nCuscús integral (½ taza generosa en crudo, 100 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y pavo (ver receta)",
+        "short": "Pavo + cuscús + fruta",
+        "note": "hidrata el cuscús en un tupper con agua recién hervida (misma cantidad) durante 20 minutos y suéltalo con un tenedor. Pesos en crudo.",
+        "libre": false,
+        "recetas": [
+          2,
+          5
+        ]
+      }
     ]
   },
   {
-    short: "Mié",
-    full: "Miércoles",
-    sport: "🩹 Readaptación: fuerza + fisio",
-    sportClass: "fuerza",
-    sportBanner: "Sesión de readaptación de la pubalgia (fuerza + fisioterapia, ≈ 1 hora). La merienda es la carga de carbohidrato previa al entreno.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Overnight de avena con plátano y cacao", tags:[], recetas:[0], desc:"Copos de avena (¾ de vaso, 70 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)\nCacao en polvo desgrasado (2 cucharaditas, 8 g)", short:"Overnight de avena + cacao + fruta", note:"déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.", libre:false },
-      { type:"A", time:"11:00", name:"Fruta y frutos secos", tags:[], desc:"Fruta de temporada (1 pieza)\nNueces (1 puñado pequeño, ≈ 6 nueces, 25 g)", short:"Nueces + fruta", note:"transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Potaje de garbanzos con espinacas y pavo", tags:[], desc:"Garbanzos (½ taza en crudo, 100 g)\nEspinacas y verduras (1 plato, 200 g)\nPavo troceado en el potaje (1 filete grande, 200 g)\nPatata (1 grande)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)", short:"Garbanzos + espinacas + pavo + fruta", note:"legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y tortitas (pre-entreno)", tags:[], desc:"Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)", short:"Tortitas + fruta", note:"fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.", libre:false },
-      { type:"Ce", time:"21:30", name:"Caballa a la plancha con boniato", tags:[], desc:"Caballa a la plancha (1 filete grande, 170 g)\nBoniato asado (1 grande)\nEnsalada con tomate y pepino (1 plato)\nFruta de postre (1 pieza)", short:"Caballa + boniato + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false }
+    "short": "Mié",
+    "full": "Miércoles",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h. La merienda de las 17:30 es la carga de hidratos previa y la cena, la de recuperación.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Overnight de avena con plátano y cacao",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "Copos de avena (¾ de vaso, 70 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)\nCacao en polvo desgrasado (2 cucharaditas, 8 g)",
+        "short": "Overnight de avena + cacao + fruta",
+        "note": "déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Fruta y frutos secos",
+        "tags": [],
+        "desc": "Fruta de temporada (1 pieza)\nNueces (1 puñado pequeño, ≈ 6 nueces, 25 g)",
+        "short": "Nueces + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Potaje de garbanzos con espinacas y pavo",
+        "tags": [],
+        "desc": "Garbanzos (½ taza en crudo, 100 g)\nEspinacas y verduras (1 plato, 200 g)\nPavo troceado en el potaje (1 filete grande, 200 g)\nPatata (1 grande)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Garbanzos + espinacas + pavo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Caballa a la plancha con boniato",
+        "tags": [],
+        "desc": "Caballa a la plancha (1 filete grande, 170 g)\nBoniato asado (1 grande)\nEnsalada con tomate y pepino (1 plato)\nFruta de postre (1 pieza)",
+        "short": "Caballa + boniato + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
     ]
   },
   {
-    short: "Jue",
-    full: "Jueves",
-    sport: "🩹 Readaptación: fuerza + fisio",
-    sportClass: "fuerza",
-    sportBanner: "Sesión de readaptación de la pubalgia (fuerza + fisioterapia, ≈ 1 hora). La merienda es la carga de carbohidrato previa al entreno.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Tostadas integrales con mantequilla de cacahuete y plátano", tags:[], desc:"Pan integral (3 rebanadas, ≈ 90 g)\nMantequilla de cacahuete 100 % (1 cucharada y media, 25 g)\nPlátano pequeño en rodajas por encima (1 ud)\nFruta aparte (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)", short:"Tostadas cacahuete + yogur + fruta", note:"se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.", libre:false },
-      { type:"A", time:"11:00", name:"Sándwich de pavo y fruta", tags:[], desc:"Sándwich de pan integral (2 rebanadas gruesas, ≈ 90 g)\nFiambre de pavo (3 lonchas, 60 g)\nRodajas de ½ tomate\nUnas rodajas de pepino\nFruta de temporada (1 pieza)", short:"Sándwich de pavo + fruta", note:"transportable para el trabajo: prepáralo por la mañana o la noche anterior. Fruta: cuantas más piezas, mejor.", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Quinoa con pavo y verduras", tags:[], desc:"Quinoa (½ taza en crudo, 80 g)\nPavo salteado (1 filete, 180 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)", short:"Quinoa + pavo + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y tortitas (pre-entreno)", tags:[], desc:"Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)", short:"Tortitas + fruta", note:"fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.", libre:false },
-      { type:"Ce", time:"21:30", name:"Merluza al horno con patata y brócoli", tags:[], desc:"Merluza al horno (1 filete, 220 g)\nPatata cocida (2 medianas)\nBrócoli al vapor (1 plato, 200 g)\nAOVE (1 cucharada y media)\nFruta de postre (1 pieza)", short:"Merluza + patata + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false }
+    "short": "Jue",
+    "full": "Jueves",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h. La merienda de las 17:30 es la carga de hidratos previa y la cena, la de recuperación.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Tostadas integrales con mantequilla de cacahuete y plátano",
+        "tags": [],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nMantequilla de cacahuete 100 % (1 cucharada y media, 25 g)\nPlátano pequeño en rodajas por encima (1 ud)\nFruta aparte (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)",
+        "short": "Tostadas cacahuete + yogur + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Sándwich de pavo y fruta",
+        "tags": [],
+        "desc": "Sándwich de pan integral (2 rebanadas gruesas, ≈ 90 g)\nFiambre de pavo (3 lonchas, 60 g)\nRodajas de ½ tomate\nUnas rodajas de pepino\nFruta de temporada (1 pieza)",
+        "short": "Sándwich de pavo + fruta",
+        "note": "transportable para el trabajo: prepáralo por la mañana o la noche anterior. Fruta: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Quinoa con pavo y verduras",
+        "tags": [],
+        "desc": "Quinoa (½ taza en crudo, 80 g)\nPavo salteado (1 filete, 150 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)",
+        "short": "Quinoa + pavo + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Merluza al horno con patata y brócoli",
+        "tags": [],
+        "desc": "Merluza al horno (1 filete, 200 g)\nPatata cocida (2 medianas)\nBrócoli al vapor (1 plato, 200 g)\nAOVE (1 cucharada y media)\nFruta de postre (1 pieza)",
+        "short": "Merluza + patata + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
     ]
   },
   {
-    short: "Vie",
-    full: "Viernes",
-    sport: "🩹 Readaptación: fuerza + fisio",
-    sportClass: "fuerza",
-    sportBanner: "Sesión de readaptación de la pubalgia (fuerza + fisioterapia, ≈ 1 hora). La merienda es la carga de carbohidrato previa al entreno.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Tostadas integrales con hummus y tomate", tags:[], desc:"Pan integral (3 rebanadas, ≈ 90 g)\nHummus (2 cucharadas soperas, 50 g)\nTomate natural en rodajas (1 tomate pequeño)\nAOVE (1 cucharadita)\nFruta de temporada (1-2 piezas)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)", short:"Tostadas hummus + tomate + fruta", note:"se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.", libre:false },
-      { type:"A", time:"11:00", name:"Medio bocadillo de tortilla de patata con cebolla", tags:[], desc:"Pan del bocadillo (≈ ½ barra, 70 g)\nTortilla de patata con cebolla (≈ ½ ración, 115 g)", short:"Medio bocadillo de tortilla", note:"almuerzo fijo de los viernes en el bar: con medio bocadillo encaja en tu plan. Es una estimación, porque el tamaño varía según el bar. Si un día te apetece más, avísame y ajustamos el resto del día.", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Alubias con verduras, arroz integral y pollo", tags:[], desc:"Alubias (½ taza en crudo, 100 g)\nArroz integral (¼ de taza escasa en crudo, 30 g)\nVerduras del guiso (1 plato, 200 g)\nPechuga de pollo (1 mediana, 180 g)\nAOVE (1 cucharadita)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)", short:"Alubias + arroz + pollo + fruta", note:"legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y zumo de naranja (pre-entreno)", tags:[], desc:"Plátano mediano (1 ud)\nZumo de naranja natural (1 vaso, 250 ml)\nFrutos secos naturales (1 puñado pequeño, 15 g)", short:"Zumo de naranja + frutos secos + fruta", note:"carga de carbohidrato fácil de llevar. Los días que no te apetezcan tortitas, el zumo de naranja natural es una buena alternativa.", libre:false },
-      { type:"Ce", time:"21:30", name:"Wok de tofu marinado con verduras y arroz integral", tags:[], desc:"Tofu firme marinado (1 bloque pequeño, 200 g)\nMarinado: salsa de soja baja en sal, limón, ajo y especias\nArroz integral (⅓ de taza en crudo, 60 g)\nVerduras al wok (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)", short:"Wok de tofu marinado + arroz + fruta", note:"marina el tofu (soja baja en sal, limón, ajo y especias) al menos 30 minutos antes, mejor desde la noche anterior: gana sabor y textura. Escúrrelo y sécalo antes de dorarlo. Pesos en crudo.", libre:false }
+    "short": "Vie",
+    "full": "Viernes",
+    "sport": "😴 Descanso",
+    "sportClass": "rest",
+    "sportBanner": "Día sin entreno, previo al fin de semana. El almuerzo del bar se mantiene.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Tostadas integrales con hummus y tomate",
+        "tags": [],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nHummus (2 cucharadas soperas, 50 g)\nTomate natural en rodajas (1 tomate pequeño)\nAOVE (1 cucharadita)\nFruta de temporada (1-2 piezas)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)",
+        "short": "Tostadas hummus + tomate + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Medio bocadillo de tortilla de patata con cebolla",
+        "tags": [],
+        "desc": "Pan del bocadillo (≈ ½ barra, 70 g)\nTortilla de patata con cebolla (≈ ½ ración, 115 g)",
+        "short": "Medio bocadillo de tortilla",
+        "note": "almuerzo fijo de los viernes en el bar: con medio bocadillo encaja en tu plan. Es una estimación, porque el tamaño varía según el bar. Si un día te apetece más, avísame y ajustamos el resto del día.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Alubias con verduras, arroz integral y pollo",
+        "tags": [],
+        "desc": "Alubias (½ taza en crudo, 100 g)\nArroz integral precocinado (1 vasito de 125 g)\nVerduras del guiso (1 plato, 200 g)\nPechuga de pollo (1 mediana, 150 g)\nAOVE (1 cucharadita)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Alubias + arroz + pollo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y zumo de naranja (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano mediano (1 ud)\nZumo de naranja natural (1 vaso, 250 ml)\nFrutos secos naturales (1 puñado pequeño, 15 g)",
+        "short": "Zumo de naranja + frutos secos + fruta",
+        "note": "carga de carbohidrato fácil de llevar. Los días que no te apetezcan tortitas, el zumo de naranja natural es una buena alternativa.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Lubina al horno con boniato y verduras",
+        "tags": [],
+        "desc": "Lubina al horno (1 filete, 200 g)\nBoniato asado (1 mediano-grande)\nVerduras al horno (1 plato, 200 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)",
+        "short": "Lubina + boniato + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
     ]
   },
   {
-    short: "Sáb",
-    full: "Sábado",
-    sport: "🚶 Actividad ligera",
-    sportClass: "run",
-    sportBanner: "Algo de actividad física suave (por concretar). Mantén las 5 comidas habituales.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Overnight de avena con frutos rojos y semillas", tags:[], recetas:[0], desc:"Copos de avena (1 vaso, 80 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)", short:"Overnight de avena + semillas + fruta", note:"déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.", libre:false },
-      { type:"A", time:"11:00", name:"Barrita, fruta y frutos secos", tags:[], desc:"Barrita de dátiles y frutos secos (tipo Nakd o Better, 1 ud)\nFruta de temporada (1 pieza)\nFrutos secos naturales (1 puñado pequeño, 20 g)", short:"Barrita + frutos secos + fruta", note:"transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Lubina al horno con boniato y verduras", tags:[], desc:"Lubina al horno (1 filete grande, 260 g)\nBoniato asado (1 grande)\nVerduras al horno (1 plato, 200 g)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)", short:"Lubina + boniato + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y tortitas", tags:[], desc:"Plátano mediano (1 ud)\nTortitas de maíz o arroz (4 uds)", short:"Tortitas + fruta", note:"fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.", libre:false },
-      { type:"Ce", time:"21:30", name:"Pavo a la plancha con patata y ensalada", tags:[], desc:"Pavo a la plancha (1 filete grande, 200 g)\nPatata cocida (2 medianas-grandes)\nEnsalada con tomate y pepino (1 plato)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)", short:"Pavo + patata + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false }
+    "short": "Sáb",
+    "full": "Sábado",
+    "sport": "🏃 Entreno 9:30h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento por la mañana (9:30h). Desayuno ligero unas 2 horas antes y almuerzo de recuperación a las 11:00. La cena es de víspera: hidratos con poca fibra.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Overnight de avena con frutos rojos y semillas",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "Copos de avena (1 vaso, 80 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)",
+        "short": "Overnight de avena + semillas + fruta",
+        "note": "déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Sándwich de pavo y fruta",
+        "tags": [],
+        "desc": "Sándwich de pan integral (2 rebanadas gruesas, ≈ 90 g)\nFiambre de pavo (3 lonchas, 60 g)\nRodajas de ½ tomate\nUnas rodajas de pepino\nFruta de temporada (1 pieza)",
+        "short": "Sándwich de pavo + fruta",
+        "note": "transportable para el trabajo: prepáralo por la mañana o la noche anterior. Fruta: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "14:30–15:00",
+        "name": "Lentejas estofadas con verduras y pavo",
+        "tags": [],
+        "desc": "Lentejas (½ taza en crudo, 100 g)\nPatata (1 mediana)\nVerduras del guiso (1 plato, 200 g)\nPavo troceado en el guiso (110 g)\nAOVE (1 cucharada y media)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Lentejas + pavo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo.",
+        "libre": false,
+        "recetas": [
+          1
+        ]
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas",
+        "tags": [],
+        "desc": "Plátano mediano (1 ud)\nTortitas de maíz o arroz (4 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Pasta con pollo y tomate (víspera)",
+        "tags": [],
+        "desc": "Pasta (≈ 1 plato, 100 g en crudo)\nPechuga de pollo (1 mediana, 120 g)\nTomate triturado natural (150 g)\nCalabacín o zanahoria cocidos (150 g)\nAOVE (1 cucharada)\nFruta de postre (1 pieza)",
+        "short": "Pasta + pollo + fruta",
+        "note": "cena de víspera: hidrato con poca fibra para llegar bien al partido. Pesos en crudo.",
+        "libre": false
+      }
     ]
   },
   {
-    short: "Dom",
-    full: "Domingo",
-    sport: "😴 Descanso",
-    sportClass: "rest",
-    sportBanner: "Día de descanso. Mantén las 5 comidas; la merienda es más ligera.",
-    suppl: null,
-    libre: false,
-    meals: [
-      { type:"D", time:"7:00–7:15", name:"Tostadas integrales con mermelada y plátano", tags:[], recetas:[3], desc:"Pan integral (3 rebanadas, ≈ 90 g)\nMermelada de fruta (1 cucharada colmada, 25 g)\nPlátano pequeño en rodajas por encima (1 ud)\nFruta aparte (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)\nOpción: tortitas de avena y plátano (ver receta)", short:"Tostadas mermelada + yogur + fruta", note:"se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor. Opcional: tortitas de avena y plátano (receta al final), con las cantidades ajustadas a tu plan.", libre:false },
-      { type:"A", time:"11:00", name:"Fruta y frutos secos", tags:[], desc:"Fruta de temporada (1 pieza)\nNueces (1 puñado, ≈ 7 nueces, 30 g)", short:"Nueces + fruta", note:"transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).", libre:false },
-      { type:"C", time:"15:00–15:30", name:"Cocido de garbanzos con verduras y pollo", tags:[], desc:"Garbanzos (½ taza en crudo, 100 g)\nPatata (1 grande)\nVerduras del cocido (1 plato, 200 g)\nPollo (150 g)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)", short:"Cocido garbanzos + pollo + fruta", note:"legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.", libre:false },
-      { type:"Me", time:"17:30", name:"Plátano y tortitas", tags:[], desc:"Plátano mediano (1 ud)\nTortitas de maíz o arroz (4 uds)", short:"Tortitas + fruta", note:"fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.", libre:false },
-      { type:"Ce", time:"21:30", name:"Sardinas con boniato y verduras", tags:[], desc:"Sardinas a la plancha (≈ 6 uds, 220 g)\nBoniato asado (1 grande)\nVerduras al horno (1 plato, 200 g)\nFruta de postre (1 pieza)", short:"Sardinas + boniato + fruta", note:"pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.", libre:false }
+    "short": "Dom ★",
+    "full": "Domingo",
+    "sport": "⚽ Partido",
+    "sportClass": "crossfit",
+    "sportBanner": "Partido por la tarde (hora orientativa: 16:30-17:30). Comida ligera y baja en fibra 3-4 horas antes. Si juegas pocos minutos al volver de la lesión, no hace falta cargar de más. La cena es de recuperación y puede ser libre.",
+    "suppl": null,
+    "libre": true,
+    "meals": [
+      {
+        "type": "D",
+        "time": "9:00",
+        "name": "Tostadas integrales con mermelada y plátano",
+        "tags": [],
+        "recetas": [
+          4
+        ],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nMermelada de fruta (1 cucharada colmada, 25 g)\nPlátano pequeño en rodajas por encima (1 ud)\nFruta aparte (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)\nOpción: tortitas de avena y plátano (ver receta)",
+        "short": "Tostadas mermelada + yogur + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor. Opcional: tortitas de avena y plátano (receta al final), con las cantidades ajustadas a tu plan.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Barrita y fruta",
+        "tags": [],
+        "desc": "Barrita de dátiles y frutos secos (tipo Nakd o Better, 1 ud)\nFruta de temporada (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)",
+        "short": "Barrita + fruta",
+        "note": "ligero y con hidrato: media mañana antes del partido.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "13:00–13:30",
+        "name": "Arroz blanco con pollo y verduras suaves",
+        "tags": [],
+        "desc": "Arroz blanco (½ taza generosa en crudo, 100 g)\nPechuga de pollo a la plancha (1 grande, 190 g)\nVerduras cocidas suaves (calabacín, zanahoria; 1 plato, 150 g)\nAOVE (1 cucharada)\nFruta de postre (1 pieza)",
+        "short": "Arroz blanco + pollo + fruta",
+        "note": "comida de partido, 3-4 horas antes: hidrato con poca fibra y sin legumbres ni ensalada cruda. Pesos en crudo.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "15:30",
+        "name": "Plátano y tortitas (pre-partido)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "carga rápida y ligera, aproximadamente una hora antes de calentar. Si juegas pocos minutos, no hace falta más.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30–22:00",
+        "name": "Cena libre (opcional, recuperación)",
+        "tags": [],
+        "desc": "Hidrato de base (arroz, patata, pan o pasta)\nProteína (pollo, pescado u otra que te guste)\nVerdura o ensalada",
+        "short": "Libre",
+        "note": "opcional: elige lo que te apetezca, con el hidrato como base y algo de proteína y verdura. Es parte de la adherencia, sin culpa.",
+        "libre": true
+      }
     ]
   }
 ];
 
-const shopCategories = [
-  { label: "🫘 Proteínas", cls: "cat-prot", items: [
-      { name: "Pechuga de pollo", qty: "≈ 900 g" },
-      { name: "Pavo (filetes o pechuga)", qty: "≈ 600 g" },
-      { name: "Merluza", qty: "220 g" },
-      { name: "Lubina", qty: "260 g" },
-      { name: "Caballa", qty: "170 g" },
-      { name: "Sardinas", qty: "220 g" },
-      { name: "Tofu firme (para marinar)", qty: "≈ 400 g (2 bloques)" },
-      { name: "Lentejas (secas o de bote)", qty: "100 g en crudo ≈ 1 bote grande" },
-      { name: "Garbanzos (secos o de bote)", qty: "200 g en crudo ≈ 2 botes grandes" },
-      { name: "Alubias (secas o de bote)", qty: "100 g en crudo ≈ 1 bote grande" },
-      { name: "Fiambre de pavo (para el sándwich)", qty: "60 g" },
-      { name: "Yogur de soja natural sin azúcar", qty: "4 uds de 125 g" },
-      { name: "Huevos (opcional: tortitas del domingo)", qty: "2 uds" }
-  ]},
-  { label: "🌾 Carbohidratos", cls: "cat-carb", items: [
-      { name: "Copos de avena", qty: "230 g" },
-      { name: "Pan integral (rebanadas)", qty: "≈ 450 g" },
-      { name: "Arroz integral", qty: "190 g en crudo" },
-      { name: "Quinoa", qty: "80 g en crudo" },
-      { name: "Cuscús integral", qty: "90 g en crudo" },
-      { name: "Patata", qty: "≈ 1,5 kg" },
-      { name: "Boniato", qty: "≈ 1,0 kg" },
-      { name: "Plátanos", qty: "≈ 12 uds (1,4 kg sin piel)" },
-      { name: "Tortitas de maíz o arroz", qty: "≈ 23 uds (2 paquetes)" },
-      { name: "Fruta de temporada (variada)", qty: "≈ 25 piezas, ¡cuantas más, mejor!" },
-      { name: "Frutos rojos congelados", qty: "≈ 300 g (1 bolsa)" },
-      { name: "Zumo de naranja natural", qty: "500 ml (o naranjas para exprimir)" },
-      { name: "Mermelada de fruta", qty: "1 tarro pequeño" },
-      { name: "Barrita de dátiles y frutos secos (tipo Nakd o Better)", qty: "2 uds" }
-  ]},
-  { label: "🥑 Grasas", cls: "cat-fat", items: [
-      { name: "AOVE", qty: "≈ 120 ml" },
-      { name: "Aguacate", qty: "1 ud pequeña" },
-      { name: "Nueces", qty: "80 g" },
-      { name: "Frutos secos naturales (mezcla)", qty: "50 g" },
-      { name: "Mantequilla de cacahuete 100 %", qty: "1 bote (uso ≈ 40 g)" },
-      { name: "Mix de semillas (chía, lino, calabaza...)", qty: "1 bolsa (uso ≈ 45 g)" },
-      { name: "Olivas", qty: "80 g" },
-      { name: "Hummus", qty: "100 g (1 bote pequeño)" }
-  ]},
-  { label: "🧄 Extras", cls: "cat-extra", items: [
-      { name: "Verduras variadas (guisos, salteados, horno, brócoli)", qty: "≈ 2,4 kg" },
-      { name: "Ensalada (lechuga, tomate, pepino, zanahoria)", qty: "≈ 1,2 kg" },
-      { name: "Bebida de soja sin azúcar", qty: "≈ 2 L" },
-      { name: "Cacao en polvo desgrasado", qty: "1 bote pequeño" },
-      { name: "Café o infusiones", qty: "al gusto" },
-      { name: "Gazpacho (opcional: ensalada de cuscús del martes)", qty: "150 ml" },
-      { name: "Maíz dulce cocido (opcional: ensalada de cuscús)", qty: "1 lata pequeña" },
-      { name: "Albahaca fresca (opcional: ensalada de cuscús)", qty: "1 puñado" },
-      { name: "Salsa de soja baja en sal (marinado del tofu)", qty: "1 botella pequeña" },
-      { name: "Limones y ajo (marinado del tofu)", qty: "2 limones y 1 cabeza de ajo" },
-      { name: "Especias y hierbas", qty: "al gusto" }
-  ]}
+const daysB = [
+  {
+    "short": "Lun",
+    "full": "Lunes",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h. La merienda de las 17:30 es la carga de hidratos previa y la cena, la de recuperación.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Overnight de avena con plátano y mantequilla de cacahuete",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "Copos de avena (1 vaso, 80 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)\nMantequilla de cacahuete 100 % (1 cucharada sopera, 15 g)",
+        "short": "Overnight de avena + cacahuete + fruta",
+        "note": "déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Fruta y frutos secos",
+        "tags": [],
+        "desc": "Fruta de temporada (1 pieza)\nNueces (1 puñado, ≈ 7 nueces, 30 g)",
+        "short": "Nueces + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Lentejas estofadas con verduras y pollo",
+        "tags": [],
+        "recetas": [
+          1
+        ],
+        "desc": "Lentejas (½ taza en crudo, 100 g)\nPatata (1 mediana)\nVerduras del guiso (1 plato, 200 g)\nPechuga de pollo (130 g)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Lentejas + pollo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Pechuga a la plancha con patata y ensalada",
+        "tags": [],
+        "desc": "Pechuga de pollo a la plancha (1 mediana, 160 g)\nPatata cocida (2 medianas)\nEnsalada con tomate y pepino (1 plato)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)",
+        "short": "Pollo + patata + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
+    ]
+  },
+  {
+    "short": "Mar",
+    "full": "Martes",
+    "sport": "😴 Descanso",
+    "sportClass": "rest",
+    "sportBanner": "Día sin entreno. Mantén las 5 comidas; la merienda es más ligera.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Tostadas integrales con hummus y aguacate",
+        "tags": [],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nHummus (2 cucharadas soperas, 50 g)\nAguacate (⅓ de pieza, ≈ 50 g)\nAOVE (1 cucharadita)\nFruta de temporada (1-2 piezas)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)",
+        "short": "Tostadas hummus + aguacate + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Barrita y fruta",
+        "tags": [],
+        "desc": "Barrita de dátiles y frutos secos (tipo Nakd o Better, 1 ud)\nFruta de temporada (1 pieza)",
+        "short": "Barrita + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Arroz integral con pechuga de pollo y verduras",
+        "tags": [],
+        "desc": "Arroz integral precocinado (2 vasitos de 125 g)\nPechuga de pollo a la plancha (1 grande, 200 g)\nVerduras salteadas (1 plato, 200 g)\nAOVE (1 cucharadita)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Arroz integral + pollo + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y zumo de naranja",
+        "tags": [],
+        "desc": "Plátano mediano (1 ud)\nZumo de naranja natural (1 vaso, 250 ml)\nFrutos secos naturales (1 puñado pequeño, 15 g)",
+        "short": "Zumo de naranja + frutos secos + fruta",
+        "note": "carga de carbohidrato fácil de llevar. Los días que no te apetezcan tortitas, el zumo de naranja natural es una buena alternativa.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Pavo a la plancha con cuscús integral y verduras",
+        "tags": [],
+        "desc": "Pavo a la plancha (1 filete, 150 g)\nCuscús integral (½ taza generosa en crudo, 100 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharadita)\nFruta de postre (1 pieza)\nOpción: ensalada de cuscús con gazpacho y pavo (ver receta)",
+        "short": "Pavo + cuscús + fruta",
+        "note": "hidrata el cuscús en un tupper con agua recién hervida (misma cantidad) durante 20 minutos y suéltalo con un tenedor. Pesos en crudo.",
+        "libre": false,
+        "recetas": [
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "short": "Mié",
+    "full": "Miércoles",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h. La merienda de las 17:30 es la carga de hidratos previa y la cena, la de recuperación.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Overnight de avena con plátano y cacao",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "Copos de avena (¾ de vaso, 70 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)\nCacao en polvo desgrasado (2 cucharaditas, 8 g)",
+        "short": "Overnight de avena + cacao + fruta",
+        "note": "déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Fruta y frutos secos",
+        "tags": [],
+        "desc": "Fruta de temporada (1 pieza)\nNueces (1 puñado pequeño, ≈ 6 nueces, 25 g)",
+        "short": "Nueces + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Potaje de garbanzos con espinacas y pavo",
+        "tags": [],
+        "desc": "Garbanzos (½ taza en crudo, 100 g)\nEspinacas y verduras (1 plato, 200 g)\nPavo troceado en el potaje (1 filete grande, 200 g)\nPatata (1 grande)\nAOVE (1 cucharada)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Garbanzos + espinacas + pavo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Caballa a la plancha con boniato",
+        "tags": [],
+        "desc": "Caballa a la plancha (1 filete grande, 170 g)\nBoniato asado (1 grande)\nEnsalada con tomate y pepino (1 plato)\nFruta de postre (1 pieza)",
+        "short": "Caballa + boniato + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
+    ]
+  },
+  {
+    "short": "Jue",
+    "full": "Jueves",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h. La merienda de las 17:30 es la carga de hidratos previa y la cena, la de recuperación.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Tostadas integrales con mantequilla de cacahuete y plátano",
+        "tags": [],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nMantequilla de cacahuete 100 % (1 cucharada y media, 25 g)\nPlátano pequeño en rodajas por encima (1 ud)\nFruta aparte (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)",
+        "short": "Tostadas cacahuete + yogur + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Sándwich de pavo y fruta",
+        "tags": [],
+        "desc": "Sándwich de pan integral (2 rebanadas gruesas, ≈ 90 g)\nFiambre de pavo (3 lonchas, 60 g)\nRodajas de ½ tomate\nUnas rodajas de pepino\nFruta de temporada (1 pieza)",
+        "short": "Sándwich de pavo + fruta",
+        "note": "transportable para el trabajo: prepáralo por la mañana o la noche anterior. Fruta: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Quinoa con pavo y verduras",
+        "tags": [],
+        "desc": "Quinoa (½ taza en crudo, 80 g)\nPavo salteado (1 filete, 150 g)\nVerduras salteadas (1 plato grande, 250 g)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nFruta de postre (1 pieza)",
+        "short": "Quinoa + pavo + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Merluza al horno con patata y brócoli",
+        "tags": [],
+        "desc": "Merluza al horno (1 filete, 200 g)\nPatata cocida (2 medianas)\nBrócoli al vapor (1 plato, 200 g)\nAOVE (1 cucharada y media)\nFruta de postre (1 pieza)",
+        "short": "Merluza + patata + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
+    ]
+  },
+  {
+    "short": "Vie",
+    "full": "Viernes",
+    "sport": "🏃 Entreno 19h",
+    "sportClass": "run",
+    "sportBanner": "Entrenamiento a las 19h y víspera del partido. El almuerzo del bar se mantiene; la cena lleva hidratos con poca fibra.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "7:00–7:15",
+        "name": "Tostadas integrales con hummus y tomate",
+        "tags": [],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nHummus (2 cucharadas soperas, 50 g)\nTomate natural en rodajas (1 tomate pequeño)\nAOVE (1 cucharadita)\nFruta de temporada (1-2 piezas)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)",
+        "short": "Tostadas hummus + tomate + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Medio bocadillo de tortilla de patata con cebolla",
+        "tags": [],
+        "desc": "Pan del bocadillo (≈ ½ barra, 70 g)\nTortilla de patata con cebolla (≈ ½ ración, 115 g)",
+        "short": "Medio bocadillo de tortilla",
+        "note": "almuerzo fijo de los viernes en el bar: con medio bocadillo encaja en tu plan. Es una estimación, porque el tamaño varía según el bar. Si un día te apetece más, avísame y ajustamos el resto del día.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "15:00–15:30",
+        "name": "Alubias con verduras, arroz integral y pollo",
+        "tags": [],
+        "desc": "Alubias (½ taza en crudo, 100 g)\nArroz integral precocinado (1 vasito de 125 g)\nVerduras del guiso (1 plato, 200 g)\nPechuga de pollo (1 mediana, 150 g)\nAOVE (1 cucharadita)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Alubias + arroz + pollo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas (pre-entreno)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Lubina al horno con arroz blanco (víspera)",
+        "tags": [],
+        "desc": "Lubina al horno (1 filete, 200 g)\nArroz blanco (½ taza en crudo, 90 g)\nVerduras cocidas suaves (calabacín, zanahoria; 1 plato, 150 g)\nAOVE (1 cucharada)\nFruta de postre (1 pieza)",
+        "short": "Lubina + arroz blanco + fruta",
+        "note": "cena de víspera tras el entreno: hidrato con poca fibra para llegar bien al partido. Pesos en crudo.",
+        "libre": false
+      }
+    ]
+  },
+  {
+    "short": "Sáb ★",
+    "full": "Sábado",
+    "sport": "⚽ Partido",
+    "sportClass": "crossfit",
+    "sportBanner": "Partido por la tarde (hora orientativa: 16:30-17:30). Comida ligera y baja en fibra 3-4 horas antes. Si juegas pocos minutos al volver de la lesión, no hace falta cargar de más. La cena es de recuperación y puede ser libre.",
+    "suppl": null,
+    "libre": true,
+    "meals": [
+      {
+        "type": "D",
+        "time": "9:00",
+        "name": "Overnight de avena con frutos rojos y semillas",
+        "tags": [],
+        "recetas": [
+          0
+        ],
+        "desc": "Copos de avena (1 vaso, 80 g)\nBebida de soja sin azúcar (1 vaso grande, 250 ml; o leche semidesnatada)\nMix de semillas (1 cucharada sopera colmada, 15 g)\nFrutos rojos congelados (1 puñado grande)\nPlátano pequeño en rodajas (1 ud)",
+        "short": "Overnight de avena + semillas + fruta",
+        "note": "déjalo preparado la noche anterior en un tarro (avena, bebida y semillas) y añade la fruta por la mañana. Si no tienes bebida de soja, vale leche semidesnatada.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Barrita y fruta",
+        "tags": [],
+        "desc": "Barrita de dátiles y frutos secos (tipo Nakd o Better, 1 ud)\nFruta de temporada (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)",
+        "short": "Barrita + fruta",
+        "note": "ligero y con hidrato: media mañana antes del partido.",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "13:00–13:30",
+        "name": "Pasta con pollo y tomate",
+        "tags": [],
+        "desc": "Pasta (≈ 1 plato, 100 g en crudo)\nPechuga de pollo (1 mediana, 180 g)\nTomate triturado natural (150 g)\nCalabacín cocido (100 g)\nAOVE (1 cucharada)\nFruta de postre (1 pieza)",
+        "short": "Pasta + pollo + fruta",
+        "note": "comida de partido, 3-4 horas antes: hidrato con poca fibra y sin legumbres ni ensalada cruda. Pesos en crudo.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "15:30",
+        "name": "Plátano y tortitas (pre-partido)",
+        "tags": [],
+        "desc": "Plátano grande (1 ud)\nTortitas de maíz o arroz (5 uds)",
+        "short": "Tortitas + fruta",
+        "note": "carga rápida y ligera, aproximadamente una hora antes de calentar. Si juegas pocos minutos, no hace falta más.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30–22:00",
+        "name": "Cena libre (opcional, recuperación)",
+        "tags": [],
+        "desc": "Hidrato de base (arroz, patata, pan o pasta)\nProteína (pollo, pescado u otra que te guste)\nVerdura o ensalada",
+        "short": "Libre",
+        "note": "opcional: elige lo que te apetezca, con el hidrato como base y algo de proteína y verdura. Es parte de la adherencia, sin culpa.",
+        "libre": true
+      }
+    ]
+  },
+  {
+    "short": "Dom",
+    "full": "Domingo",
+    "sport": "😴 Recuperación",
+    "sportClass": "rest",
+    "sportBanner": "Día de recuperación tras el partido. Vuelve a las comidas con más fibra y legumbres.",
+    "suppl": null,
+    "libre": false,
+    "meals": [
+      {
+        "type": "D",
+        "time": "9:00",
+        "name": "Tostadas integrales con mermelada y plátano",
+        "tags": [],
+        "recetas": [
+          4
+        ],
+        "desc": "Pan integral (3 rebanadas, ≈ 90 g)\nMermelada de fruta (1 cucharada colmada, 25 g)\nPlátano pequeño en rodajas por encima (1 ud)\nFruta aparte (1 pieza)\nYogur de soja natural sin azúcar (1 yogur, 125 g)\nCafé o infusión con bebida de soja (1 taza, 200 ml)\nOpción: tortitas de avena y plátano (ver receta)",
+        "short": "Tostadas mermelada + yogur + fruta",
+        "note": "se prepara en pocos minutos. Intercalamos tostadas y overnight este mes para ver qué te sienta y te sacia mejor. Opcional: tortitas de avena y plátano (receta al final), con las cantidades ajustadas a tu plan.",
+        "libre": false
+      },
+      {
+        "type": "A",
+        "time": "11:00",
+        "name": "Fruta y frutos secos",
+        "tags": [],
+        "desc": "Fruta de temporada (1 pieza)\nNueces (1 puñado, ≈ 7 nueces, 30 g)",
+        "short": "Nueces + fruta",
+        "note": "transportable para el trabajo y casi igual cada día, para que sea fácil de llevar. Fruta: cuantas más piezas, mejor. Si eliges barrita, que sea sencilla (dátiles y frutos secos).",
+        "libre": false
+      },
+      {
+        "type": "C",
+        "time": "14:30–15:00",
+        "name": "Cocido de garbanzos con verduras y pollo",
+        "tags": [],
+        "desc": "Garbanzos (½ taza en crudo, 100 g)\nPatata (1 grande)\nVerduras del cocido (1 plato, 200 g)\nPollo (150 g)\nAOVE (1 cucharada)\nOlivas (≈ 6 uds)\nEnsalada de la casa (1 plato pequeño)\nFruta de postre (1 pieza)",
+        "short": "Cocido garbanzos + pollo + fruta",
+        "note": "legumbre: 100 g en crudo ≈ 1 bote grande escurrido (≈ 250 g cocidas); si es de bote, añádela al final. Pesos en crudo salvo que se indique.",
+        "libre": false
+      },
+      {
+        "type": "Me",
+        "time": "17:30",
+        "name": "Plátano y tortitas",
+        "tags": [],
+        "desc": "Plátano mediano (1 ud)\nTortitas de maíz o arroz (4 uds)",
+        "short": "Tortitas + fruta",
+        "note": "fácil de llevar y de carbohidrato rápido; mejor un rato antes de entrenar. Los días sin entreno, mantenla igual de ligera.",
+        "libre": false
+      },
+      {
+        "type": "Ce",
+        "time": "21:30",
+        "name": "Sardinas con boniato y verduras",
+        "tags": [],
+        "desc": "Sardinas a la plancha (≈ 5-6 uds, 200 g)\nBoniato asado (1 mediano-grande)\nVerduras al horno (1 plato, 200 g)\nFruta de postre (1 pieza)",
+        "short": "Sardinas + boniato + fruta",
+        "note": "pesos en crudo salvo que se indique. Fruta de postre: cuantas más piezas, mejor.",
+        "libre": false
+      }
+    ]
+  }
+];
+
+const shopA = [
+  {
+    "label": "🫘 Proteínas",
+    "cls": "cat-prot",
+    "items": [
+      {
+        "name": "Pechuga de pollo",
+        "qty": "≈ 950 g"
+      },
+      {
+        "name": "Pavo (filetes)",
+        "qty": "≈ 600 g"
+      },
+      {
+        "name": "Merluza",
+        "qty": "200 g"
+      },
+      {
+        "name": "Lubina",
+        "qty": "200 g"
+      },
+      {
+        "name": "Caballa",
+        "qty": "170 g"
+      },
+      {
+        "name": "Lentejas (secas o de bote)",
+        "qty": "200 g en crudo ≈ 2 botes grandes"
+      },
+      {
+        "name": "Garbanzos (secas o de bote)",
+        "qty": "100 g en crudo ≈ 1 bote grande"
+      },
+      {
+        "name": "Alubias (secas o de bote)",
+        "qty": "100 g en crudo ≈ 1 bote grande"
+      },
+      {
+        "name": "Fiambre de pavo (para el sándwich)",
+        "qty": "120 g"
+      },
+      {
+        "name": "Yogur de soja natural sin azúcar",
+        "qty": "5 uds de 125 g"
+      },
+      {
+        "name": "Huevos (opcional: tortitas del domingo)",
+        "qty": "2 uds"
+      }
+    ]
+  },
+  {
+    "label": "🌾 Carbohidratos",
+    "cls": "cat-carb",
+    "items": [
+      {
+        "name": "Copos de avena",
+        "qty": "230 g"
+      },
+      {
+        "name": "Pan integral (rebanadas)",
+        "qty": "≈ 550 g"
+      },
+      {
+        "name": "Arroz integral precocinado (vasitos de 125 g)",
+        "qty": "3 vasitos"
+      },
+      {
+        "name": "Arroz blanco",
+        "qty": "100 g en crudo"
+      },
+      {
+        "name": "Pasta",
+        "qty": "100 g en crudo"
+      },
+      {
+        "name": "Quinoa",
+        "qty": "80 g en crudo"
+      },
+      {
+        "name": "Cuscús integral",
+        "qty": "100 g en crudo (hidratar en tupper)"
+      },
+      {
+        "name": "Patata",
+        "qty": "≈ 1,1 kg"
+      },
+      {
+        "name": "Boniato",
+        "qty": "≈ 550 g"
+      },
+      {
+        "name": "Plátanos",
+        "qty": "≈ 13 uds"
+      },
+      {
+        "name": "Tortitas de maíz o arroz",
+        "qty": "≈ 24 uds (2 paquetes)"
+      },
+      {
+        "name": "Fruta de temporada (variada)",
+        "qty": "≈ 24 piezas, ¡cuantas más, mejor!"
+      },
+      {
+        "name": "Frutos rojos congelados",
+        "qty": "≈ 300 g (1 bolsa)"
+      },
+      {
+        "name": "Zumo de naranja natural",
+        "qty": "500 ml (o naranjas para exprimir)"
+      },
+      {
+        "name": "Mermelada de fruta",
+        "qty": "1 tarro pequeño"
+      },
+      {
+        "name": "Barrita de dátiles y frutos secos (tipo Nakd o Better)",
+        "qty": "2 uds"
+      }
+    ]
+  },
+  {
+    "label": "🥑 Grasas",
+    "cls": "cat-fat",
+    "items": [
+      {
+        "name": "AOVE",
+        "qty": "≈ 130 ml"
+      },
+      {
+        "name": "Aguacate",
+        "qty": "1 ud pequeña"
+      },
+      {
+        "name": "Nueces",
+        "qty": "60 g"
+      },
+      {
+        "name": "Frutos secos naturales (mezcla)",
+        "qty": "30 g"
+      },
+      {
+        "name": "Mantequilla de cacahuete 100 %",
+        "qty": "1 bote (uso ≈ 40 g)"
+      },
+      {
+        "name": "Mix de semillas (chía, lino, calabaza...)",
+        "qty": "1 bolsa (uso ≈ 45 g)"
+      },
+      {
+        "name": "Olivas",
+        "qty": "40 g"
+      },
+      {
+        "name": "Hummus",
+        "qty": "100 g (1 bote pequeño)"
+      }
+    ]
+  },
+  {
+    "label": "🧄 Extras",
+    "cls": "cat-extra",
+    "items": [
+      {
+        "name": "Verduras variadas (guisos, salteados, horno, brócoli)",
+        "qty": "≈ 2,2 kg"
+      },
+      {
+        "name": "Ensalada (lechuga, tomate, pepino, zanahoria)",
+        "qty": "≈ 900 g"
+      },
+      {
+        "name": "Tomate (natural y triturado)",
+        "qty": "≈ 350 g"
+      },
+      {
+        "name": "Bebida de soja sin azúcar",
+        "qty": "≈ 2 L"
+      },
+      {
+        "name": "Cacao en polvo desgrasado",
+        "qty": "1 bote pequeño"
+      },
+      {
+        "name": "Café o infusiones",
+        "qty": "al gusto"
+      },
+      {
+        "name": "Gazpacho (opcional: ensalada de cuscús del martes)",
+        "qty": "150 ml"
+      },
+      {
+        "name": "Maíz dulce cocido (opcional: ensalada de cuscús)",
+        "qty": "1 lata pequeña"
+      },
+      {
+        "name": "Albahaca fresca (opcional: ensalada de cuscús)",
+        "qty": "1 puñado"
+      },
+      {
+        "name": "Limón y especias",
+        "qty": "al gusto"
+      }
+    ]
+  }
+];
+
+const shopB = [
+  {
+    "label": "🫘 Proteínas",
+    "cls": "cat-prot",
+    "items": [
+      {
+        "name": "Pechuga de pollo",
+        "qty": "≈ 950 g"
+      },
+      {
+        "name": "Pavo (filetes)",
+        "qty": "≈ 500 g"
+      },
+      {
+        "name": "Merluza",
+        "qty": "200 g"
+      },
+      {
+        "name": "Lubina",
+        "qty": "200 g"
+      },
+      {
+        "name": "Caballa",
+        "qty": "170 g"
+      },
+      {
+        "name": "Sardinas",
+        "qty": "200 g"
+      },
+      {
+        "name": "Lentejas (secas o de bote)",
+        "qty": "100 g en crudo ≈ 1 bote grande"
+      },
+      {
+        "name": "Garbanzos (secas o de bote)",
+        "qty": "200 g en crudo ≈ 2 botes grandes"
+      },
+      {
+        "name": "Alubias (secas o de bote)",
+        "qty": "100 g en crudo ≈ 1 bote grande"
+      },
+      {
+        "name": "Fiambre de pavo (para el sándwich)",
+        "qty": "60 g"
+      },
+      {
+        "name": "Yogur de soja natural sin azúcar",
+        "qty": "5 uds de 125 g"
+      },
+      {
+        "name": "Huevos (opcional: tortitas del domingo)",
+        "qty": "2 uds"
+      }
+    ]
+  },
+  {
+    "label": "🌾 Carbohidratos",
+    "cls": "cat-carb",
+    "items": [
+      {
+        "name": "Copos de avena",
+        "qty": "230 g"
+      },
+      {
+        "name": "Pan integral (rebanadas)",
+        "qty": "≈ 450 g"
+      },
+      {
+        "name": "Arroz integral precocinado (vasitos de 125 g)",
+        "qty": "3 vasitos"
+      },
+      {
+        "name": "Arroz blanco",
+        "qty": "90 g en crudo"
+      },
+      {
+        "name": "Pasta",
+        "qty": "100 g en crudo"
+      },
+      {
+        "name": "Quinoa",
+        "qty": "80 g en crudo"
+      },
+      {
+        "name": "Cuscús integral",
+        "qty": "100 g en crudo (hidratar en tupper)"
+      },
+      {
+        "name": "Patata",
+        "qty": "≈ 1,1 kg"
+      },
+      {
+        "name": "Boniato",
+        "qty": "≈ 600 g"
+      },
+      {
+        "name": "Plátanos",
+        "qty": "≈ 13 uds"
+      },
+      {
+        "name": "Tortitas de maíz o arroz",
+        "qty": "≈ 29 uds (2 paquetes)"
+      },
+      {
+        "name": "Fruta de temporada (variada)",
+        "qty": "≈ 24 piezas, ¡cuantas más, mejor!"
+      },
+      {
+        "name": "Frutos rojos congelados",
+        "qty": "≈ 300 g (1 bolsa)"
+      },
+      {
+        "name": "Zumo de naranja natural",
+        "qty": "250 ml (o naranjas para exprimir)"
+      },
+      {
+        "name": "Mermelada de fruta",
+        "qty": "1 tarro pequeño"
+      },
+      {
+        "name": "Barrita de dátiles y frutos secos (tipo Nakd o Better)",
+        "qty": "2 uds"
+      }
+    ]
+  },
+  {
+    "label": "🥑 Grasas",
+    "cls": "cat-fat",
+    "items": [
+      {
+        "name": "AOVE",
+        "qty": "≈ 120 ml"
+      },
+      {
+        "name": "Aguacate",
+        "qty": "1 ud pequeña"
+      },
+      {
+        "name": "Nueces",
+        "qty": "80 g"
+      },
+      {
+        "name": "Frutos secos naturales (mezcla)",
+        "qty": "20 g"
+      },
+      {
+        "name": "Mantequilla de cacahuete 100 %",
+        "qty": "1 bote (uso ≈ 40 g)"
+      },
+      {
+        "name": "Mix de semillas (chía, lino, calabaza...)",
+        "qty": "1 bolsa (uso ≈ 45 g)"
+      },
+      {
+        "name": "Olivas",
+        "qty": "60 g"
+      },
+      {
+        "name": "Hummus",
+        "qty": "100 g (1 bote pequeño)"
+      }
+    ]
+  },
+  {
+    "label": "🧄 Extras",
+    "cls": "cat-extra",
+    "items": [
+      {
+        "name": "Verduras variadas (guisos, salteados, horno, brócoli)",
+        "qty": "≈ 2,1 kg"
+      },
+      {
+        "name": "Ensalada (lechuga, tomate, pepino, zanahoria)",
+        "qty": "≈ 800 g"
+      },
+      {
+        "name": "Tomate (natural y triturado)",
+        "qty": "≈ 300 g"
+      },
+      {
+        "name": "Bebida de soja sin azúcar",
+        "qty": "≈ 2 L"
+      },
+      {
+        "name": "Cacao en polvo desgrasado",
+        "qty": "1 bote pequeño"
+      },
+      {
+        "name": "Café o infusiones",
+        "qty": "al gusto"
+      },
+      {
+        "name": "Gazpacho (opcional: ensalada de cuscús del martes)",
+        "qty": "150 ml"
+      },
+      {
+        "name": "Maíz dulce cocido (opcional: ensalada de cuscús)",
+        "qty": "1 lata pequeña"
+      },
+      {
+        "name": "Albahaca fresca (opcional: ensalada de cuscús)",
+        "qty": "1 puñado"
+      },
+      {
+        "name": "Limón y especias",
+        "qty": "al gusto"
+      }
+    ]
+  }
 ];
 
 const recetas = [
   {
-    emoji: "🥣",
-    nombre: "Overnight de avena",
-    tiempo: "⏱ 5 min + noche en la nevera",
-    raciones: "🍽 1 persona",
-    utensilios: "🫙 Tarro con tapa",
-    ingredientes: ["Copos de avena (¾ o 1 vaso, 70-80 g)", "Bebida de soja sin azúcar (1 vaso grande, 250 ml) o leche semidesnatada", "Mix de semillas (1 cucharada sopera colmada)", "Frutos rojos congelados (1 puñado grande)", "Plátano pequeño (1 ud)", "Topping según el día: mantequilla de cacahuete (1 cucharada) o cacao en polvo (2 cucharaditas)"],
-    pasos: ["Pon en el tarro la avena, la bebida y las semillas y remueve.", "Tapa y déjalo en la nevera toda la noche.", "Por la mañana añade los frutos rojos (se descongelan solos) y el plátano en rodajas.", "Termina con el topping del día."],
-    tip: "💡 Si lo prefieres caliente (porridge), pásalo 1-2 minutos por el microondas.",
-    corto: "Overnight de avena"
+    "emoji": "🥣",
+    "nombre": "Overnight de avena",
+    "tiempo": "⏱ 5 min + noche en la nevera",
+    "raciones": "🍽 1 persona",
+    "utensilios": "🫙 Tarro con tapa",
+    "ingredientes": [
+      "Copos de avena (¾ o 1 vaso, 70-80 g)",
+      "Bebida de soja sin azúcar (1 vaso grande, 250 ml) o leche semidesnatada",
+      "Mix de semillas (1 cucharada sopera colmada)",
+      "Frutos rojos congelados (1 puñado grande)",
+      "Plátano pequeño (1 ud)",
+      "Topping según el día: mantequilla de cacahuete (1 cucharada) o cacao en polvo (2 cucharaditas)"
+    ],
+    "pasos": [
+      "Pon en el tarro la avena, la bebida y las semillas y remueve.",
+      "Tapa y déjalo en la nevera toda la noche.",
+      "Por la mañana añade los frutos rojos (se descongelan solos) y el plátano en rodajas.",
+      "Termina con el topping del día."
+    ],
+    "tip": "💡 Si lo prefieres caliente (porridge), pásalo 1-2 minutos por el microondas.",
+    "corto": "Overnight de avena"
   },
   {
-    emoji: "🥢",
-    nombre: "Salteado de tofu marinado con verduras y cuscús integral",
-    tiempo: "⏱ 20 min + marinado (mejor desde la noche anterior)",
-    raciones: "🍽 1 persona",
-    utensilios: "🔥 Sartén antiadherente",
-    ingredientes: ["Tofu firme (1 bloque pequeño, 200 g)", "Marinado: 2 cucharadas de salsa de soja baja en sal, el zumo de ½ limón, 1 ajo picado y 1 cucharadita de especias (pimentón, comino...)", "Cuscús integral (½ taza en crudo, 90 g)", "Verduras al gusto (1 plato grande, 250 g): calabacín, pimiento, champiñón...", "AOVE (1 cucharadita)"],
-    pasos: ["Escurre el tofu, sécalo con papel y córtalo en dados.", "Mézclalo con el marinado y déjalo reposar al menos 30 minutos (mejor toda la noche en la nevera).", "Hidrata el cuscús con agua hirviendo (en proporción 1:1), tapa 5 minutos y suéltalo con un tenedor.", "Saltea las verduras troceadas 5-6 minutos.", "Dora el tofu marinado en la sartén con el AOVE 6-8 minutos, removiendo poco, y mézclalo con las verduras.", "Sirve sobre el cuscús."],
-    tip: "💡 Cuanto mejor escurras el tofu antes de marinarlo (10 minutos con algo de peso encima), más marinado absorbe y más firme queda.",
-    corto: "Salteado de tofu marinado"
+    "emoji": "🍲",
+    "nombre": "Lentejas estofadas con verduras y pollo",
+    "tiempo": "⏱ 40 min",
+    "raciones": "🍽 1 persona",
+    "utensilios": "🔥 Olla o cazuela",
+    "ingredientes": [
+      "Lentejas (½ taza en crudo, 100 g, o 1 bote grande escurrido)",
+      "Patata (1 mediana, 150 g)",
+      "Verduras (1 plato, 200 g): zanahoria, puerro, pimiento",
+      "Pechuga de pollo (1 pequeña, 150 g)",
+      "AOVE (1 cucharada)",
+      "Pimentón y laurel"
+    ],
+    "pasos": [
+      "Sofríe las verduras troceadas en el AOVE 5 minutos.",
+      "Añade el pimentón, las lentejas, la patata en cubos, el laurel y cubre con agua.",
+      "Cuece 25-30 minutos (en olla exprés, unos 12).",
+      "Añade el pollo troceado los últimos 10 minutos y rectifica de sal."
+    ],
+    "tip": "💡 Si usas lentejas de bote, añádelas al final y déjalas solo 10 minutos para que no se deshagan.",
+    "corto": "Lentejas estofadas"
   },
   {
-    emoji: "🍲",
-    nombre: "Lentejas estofadas con verduras y pollo",
-    tiempo: "⏱ 40 min",
-    raciones: "🍽 1 persona",
-    utensilios: "🔥 Olla o cazuela",
-    ingredientes: ["Lentejas (½ taza en crudo, 100 g, o 1 bote grande escurrido)", "Patata (1 mediana, 150 g)", "Verduras (1 plato, 200 g): zanahoria, puerro, pimiento", "Pechuga de pollo (1 pequeña, 150 g)", "AOVE (1 cucharada)", "Pimentón y laurel"],
-    pasos: ["Sofríe las verduras troceadas en el AOVE 5 minutos.", "Añade el pimentón, las lentejas, la patata en cubos, el laurel y cubre con agua.", "Cuece 25-30 minutos (en olla exprés, unos 12).", "Añade el pollo troceado los últimos 10 minutos y rectifica de sal."],
-    tip: "💡 Si usas lentejas de bote, añádelas al final y déjalas solo 10 minutos para que no se deshagan.",
-    corto: "Lentejas estofadas"
+    "emoji": "🫙",
+    "nombre": "Cuscús integral hidratado en tupper",
+    "corto": "Cuscús en tupper",
+    "tiempo": "⏱ 5 min + 20 min de reposo",
+    "raciones": "🍽 2-3 raciones por tupper",
+    "utensilios": "🫙 Tupper con tapa",
+    "ingredientes": [
+      "Cuscús integral (½ taza en crudo por ración, 90-100 g)",
+      "Agua recién hervida (la misma cantidad que de cuscús)",
+      "Una pizca de sal",
+      "AOVE (1 cucharadita, opcional)"
+    ],
+    "pasos": [
+      "Pon el cuscús en un tupper con tapa (para 2 o 3 raciones).",
+      "Añade el agua recién hervida, en la misma cantidad que de cuscús, y la sal.",
+      "Tapa y déjalo reposar 20 minutos.",
+      "Suéltalo con un tenedor y, si quieres, con un chorrito de AOVE para que no se apelmace.",
+      "Deja enfriar y guárdalo en la nevera."
+    ],
+    "tip": "💡 Así sale más barato que los vasitos de cuscús. Aguanta ≈ 3 días en la nevera: prepara dos tuppers por semana o congela raciones. Para el arroz integral sí compensan los vasitos."
   },
   {
-    emoji: "🥞",
-    nombre: "Tortitas de avena y plátano (opción para el desayuno del domingo)",
-    tiempo: "⏱ 15 min",
-    raciones: "🍽 1 persona · desayuno completo ≈ 540 kcal (P 28 g · HC 68 g · G 18 g)",
-    utensilios: "🔥 Sartén antiadherente y tenedor o batidora",
-    ingredientes: ["Plátano maduro (1 mediano, 120 g)", "Huevos (2 uds)", "Avena en copos finos o molida (3 cucharadas soperas colmadas, 30 g)", "Canela (al gusto)", "Para acompañar: frutos rojos (1 puñado) y fruta (1 pieza)", "Café o infusión con bebida de soja (1 taza, 200 ml)"],
-    pasos: ["Tritura el plátano con un tenedor o con la batidora hasta obtener una mezcla uniforme.", "Añade los huevos, la avena y la canela. Mezcla bien hasta integrar todo.", "Calienta una sartén antiadherente a fuego medio y vierte pequeñas porciones de la masa.", "Cocina 1-2 minutos por lado, hasta que estén doradas y firmes.", "Sirve con los frutos rojos y la fruta por encima."],
-    tip: "💡 El plátano maduro aporta dulzor natural sin azúcares añadidos. Es una alternativa a las tostadas del domingo; si te apetece, puedes cambiar parte de la fruta por una onza de chocolate negro (mín. 70 %).",
-    corto: "Tortitas de avena y plátano (opción)"
+    "emoji": "🥢",
+    "nombre": "Tofu marinado con sabor (opcional)",
+    "corto": "Tofu marinado con sabor (opcional)",
+    "tiempo": "⏱ 15 min + marinado (mejor desde la noche anterior)",
+    "raciones": "🍽 1 persona (200 g de tofu)",
+    "utensilios": "🔥 Sartén antiadherente u horno",
+    "ingredientes": [
+      "Tofu firme (1 bloque pequeño, 200 g)",
+      "Marinado base: 2 cucharadas de salsa de soja baja en sal, zumo de ½ limón, 1 ajo picado, 1 cucharadita de jengibre rallado y 1 de pimentón ahumado",
+      "Variante 1: mostaza antigua, limón y hierbas (orégano o tomillo)",
+      "Variante 2: sésamo, jengibre y un toque de miel (1 cucharadita)",
+      "Variante 3: tomate concentrado, pimentón y comino"
+    ],
+    "pasos": [
+      "Escurre el tofu y sécalo con papel, con algo de peso encima durante 10 minutos.",
+      "Córtalo en dados o láminas y mézclalo con el marinado.",
+      "Déjalo reposar al menos 30 minutos (mejor toda la noche en la nevera).",
+      "Dóralo en una sartén antiadherente 6-8 minutos, o en el horno a 200 °C unos 20 minutos."
+    ],
+    "tip": "💡 Si congelas el tofu antes de marinarlo y lo descongelas, queda más esponjoso y absorbe mejor el sabor. También puedes usar tofu ya marinado de tienda."
   },
   {
-    emoji: "🥗",
-    nombre: "Ensalada de cuscús con gazpacho y tofu marinado (opción para la cena del martes)",
-    tiempo: "⏱ 30 min + marinado del tofu",
-    raciones: "🍽 1 persona · plato + postre de fruta ≈ 760 kcal (P 42 g · HC 103 g · G 20 g)",
-    utensilios: "🔥 Sartén antiadherente y bol",
-    ingredientes: ["Cuscús integral (½ taza en crudo, 90 g)", "Gazpacho (1 vaso pequeño, 150 ml)", "Tofu firme (1 bloque pequeño, 200 g)", "Marinado del tofu: 2 cucharadas de salsa de soja baja en sal, zumo de ½ limón, 1 ajo y especias", "Pepino (½ pequeño, 80 g)", "Tomate (1 pequeño, 100 g)", "Maíz dulce cocido (3 cucharadas soperas, 60 g)", "Albahaca fresca (1 puñado) y limón", "Postre: fruta (1 pieza)"],
-    pasos: ["Corta el tofu en dados y márcalo con el marinado al menos 30 minutos (mejor desde la noche anterior).", "Vierte el gazpacho frío sobre el cuscús seco, tapa y deja hidratar 20 minutos. Remueve con un tenedor para soltar el grano.", "Dora el tofu marinado en una sartén antiadherente 5-6 minutos, volteando hasta que quede dorado por fuera.", "Pica el pepino, el tomate y la albahaca, y añade el maíz escurrido.", "Mezcla las verduras con el cuscús hidratado.", "Incorpora el tofu por encima, aliña con zumo de limón y termina con hojas de albahaca."],
-    tip: "💡 El gazpacho ya aporta líquido, verdura y algo de aceite, por eso no añadimos AOVE (1 cucharadita más suma ≈ 45 kcal). El tomate y el limón (vitamina C) mejoran la absorción del hierro del tofu.",
-    corto: "Ensalada de cuscús con gazpacho (opción)"
+    "emoji": "🥞",
+    "nombre": "Tortitas de avena y plátano (opción para el desayuno del domingo)",
+    "tiempo": "⏱ 15 min",
+    "raciones": "🍽 1 persona · desayuno completo ≈ 540 kcal (P 28 g · HC 68 g · G 18 g)",
+    "utensilios": "🔥 Sartén antiadherente y tenedor o batidora",
+    "ingredientes": [
+      "Plátano maduro (1 mediano, 120 g)",
+      "Huevos (2 uds)",
+      "Avena en copos finos o molida (3 cucharadas soperas colmadas, 30 g)",
+      "Canela (al gusto)",
+      "Para acompañar: frutos rojos (1 puñado) y fruta (1 pieza)",
+      "Café o infusión con bebida de soja (1 taza, 200 ml)"
+    ],
+    "pasos": [
+      "Tritura el plátano con un tenedor o con la batidora hasta obtener una mezcla uniforme.",
+      "Añade los huevos, la avena y la canela. Mezcla bien hasta integrar todo.",
+      "Calienta una sartén antiadherente a fuego medio y vierte pequeñas porciones de la masa.",
+      "Cocina 1-2 minutos por lado, hasta que estén doradas y firmes.",
+      "Sirve con los frutos rojos y la fruta por encima."
+    ],
+    "tip": "💡 El plátano maduro aporta dulzor natural sin azúcares añadidos. Es una alternativa a las tostadas del domingo; si te apetece, puedes cambiar parte de la fruta por una onza de chocolate negro (mín. 70 %).",
+    "corto": "Tortitas de avena y plátano (opción)"
+  },
+  {
+    "emoji": "🥗",
+    "nombre": "Ensalada de cuscús con gazpacho y pavo (opción para la cena del martes)",
+    "corto": "Ensalada de cuscús con gazpacho (opción)",
+    "tiempo": "⏱ 30 min",
+    "raciones": "🍽 1 persona · plato ≈ 626 kcal (P 55 g · HC 82 g · G 9 g)",
+    "utensilios": "🔥 Sartén antiadherente y bol",
+    "ingredientes": [
+      "Cuscús integral (½ taza en crudo, 90 g)",
+      "Gazpacho (1 vaso pequeño, 150 ml)",
+      "Pavo (1 filete, 180 g)",
+      "Pepino (½ pequeño, 80 g)",
+      "Tomate (1 pequeño, 100 g)",
+      "Maíz dulce cocido (3 cucharadas soperas, 60 g)",
+      "Albahaca fresca (1 puñado) y limón",
+      "Postre: fruta (1 pieza)"
+    ],
+    "pasos": [
+      "Vierte el gazpacho frío sobre el cuscús seco, tapa y deja hidratar 20 minutos. Remueve con un tenedor para soltar el grano.",
+      "Dora el pavo a la plancha en una sartén antiadherente, 4-5 minutos por lado, y córtalo en tiras.",
+      "Pica el pepino, el tomate y la albahaca, y añade el maíz escurrido.",
+      "Mezcla las verduras con el cuscús hidratado.",
+      "Incorpora el pavo por encima, aliña con zumo de limón y termina con hojas de albahaca."
+    ],
+    "tip": "💡 El gazpacho ya aporta líquido, verdura y algo de aceite, por eso no añadimos AOVE. El tomate y el limón (vitamina C) ayudan a absorber el hierro."
   }
 ];
+
+const weeks = {
+  dom: { tab: "Semana A · Partido el domingo", letter: "A", name: "Partido el domingo", sub: "Entreno sábado 9:30h", title: "Semana A (partido el domingo)", days: daysA, shop: shopA,
+         note: "* Semana A: entreno L, X, J a las 19h + entreno S por la mañana (9:30h) + partido D por la tarde (hora orientativa)." },
+  sab: { tab: "Semana B · Partido el sábado", letter: "B", name: "Partido el sábado", sub: "Domingo recuperación", title: "Semana B (partido el sábado)", days: daysB, shop: shopB,
+         note: "* Semana B: entreno L, X, J y V a las 19h + partido S por la tarde (hora orientativa) + domingo de recuperación." }
+};
+let weekKey = "dom";
+try { const saved = localStorage.getItem("borja_semana"); if (saved && weeks[saved]) weekKey = saved; } catch (e) {}
+let days = weeks[weekKey].days;
+let shopCategories = weeks[weekKey].shop;
 
 function badgeClass(type, libre) {
   if (libre) return "badge-libre";
@@ -504,9 +1773,10 @@ function render() {
  
 function buildTabs() {
   const container = document.getElementById("dayTabs");
+  container.innerHTML = "";
   days.forEach((d, i) => {
     const btn = document.createElement("button");
-    btn.className = "pn-day-btn" + (i === 0 ? " active" : "");
+    btn.className = "pn-day-btn" + (i === current ? " active" : "");
     btn.textContent = d.short;
     btn.onclick = () => {
       document.querySelectorAll(".pn-day-btn").forEach(b => b.classList.remove("active"));
@@ -579,9 +1849,10 @@ function renderShop() {
  
 function buildShopTabs() {
   const container = document.getElementById("shopTabs");
+  container.innerHTML = "";
   shopCategories.forEach((cat, i) => {
     const btn = document.createElement("button");
-    btn.className = "pn-shop-btn " + cat.cls + (i === 0 ? " active" : "");
+    btn.className = "pn-shop-btn " + cat.cls + (i === shopCurrent ? " active" : "");
     btn.textContent = cat.label;
     btn.onclick = () => {
       document.querySelectorAll(".pn-shop-btn").forEach(b => b.classList.remove("active"));
@@ -634,6 +1905,40 @@ function toggleReceta(i) {
   cards[i].classList.toggle("open");
 }
  
+function buildWeekTabs() {
+  const container = document.getElementById("weekTabs");
+  container.innerHTML = "";
+  Object.keys(weeks).forEach(key => {
+    const w = weeks[key];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pn-week-btn" + (key === weekKey ? " active" : "");
+    btn.setAttribute("aria-pressed", key === weekKey ? "true" : "false");
+    btn.setAttribute("aria-label", w.tab);
+    btn.innerHTML = `<span class="pn-week-tag" aria-hidden="true">${w.letter}</span><span class="pn-week-txt"><strong>${w.name}</strong><small>${w.sub}</small></span>`;
+    btn.onclick = () => setWeek(key);
+    container.appendChild(btn);
+  });
+  document.getElementById("weekNote").textContent = weeks[weekKey].note;
+  document.getElementById("printTitle").textContent = "Menú semanal de un vistazo — " + weeks[weekKey].title;
+}
+
+function setWeek(key) {
+  if (!weeks[key]) return;
+  weekKey = key;
+  try { localStorage.setItem("borja_semana", key); } catch (e) {}
+  days = weeks[key].days;
+  shopCategories = weeks[key].shop;
+  buildWeekTabs();
+  buildTabs();
+  render();
+  buildSummary();
+  buildLegends();
+  buildShopTabs();
+  renderShop();
+}
+
+buildWeekTabs();
 buildTabs();
 render();
 buildSummary();
